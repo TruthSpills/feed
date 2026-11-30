@@ -402,18 +402,7 @@ function checkoutUrl() {
  return url.href;
 }
 const purchaseLink = () => '<a class="btn" data-checkout href="'+checkoutUrl()+'">Get the bundle · £22</a>';
-document.addEventListener('click', event => {
- if (event.target.closest('[data-forget-creator]')) {
-  storeCreator('off');
-  updateInstallLink();
-  visitCode = null;
-  const current = new URL(location.href);
-  current.searchParams.delete('ref');
-  current.searchParams.delete('creator_install');
-  history.replaceState(history.state, '', current.href);
-  render();
-  return;
- }
+ document.addEventListener('click', event => {
  const link = event.target.closest('a[data-checkout]');
  if (link) link.href = checkoutUrl();
 });
@@ -921,7 +910,7 @@ V.sos=()=>`<div class="hero"><div class="kick">Emergency<span class="free-tag">A
 function foot(){return `<footer>Hack Thai by Truth Spills · Phuket<br>
  Some links are affiliate links — they cost you nothing extra.<br>
  <a href="${IG}" target="_blank" rel="noopener" style="color:var(--gold)">@truthspillsmentor</a>
- ${savedCreator() ? '<br>Creator: ' + esc(creatorNames.get(savedCreator())) + ' · <a href="https://hackthai.com/?ref=' + savedCreator() + '">Your creator link</a><br><button type="button" class="btn ghost sm" data-forget-creator>Forget saved creator</button>' : ''}</footer>`}
+ ${savedCreator() ? '<br>Creator: ' + esc(creatorNames.get(savedCreator())) + ' · <a href="https://hackthai.com/?ref=' + savedCreator() + '">Your creator link</a>' : ''}</footer>`}
 
 const TABS=[['home','Home','home'],['tours','Trips','tour'],['nights','Nights','night'],['jobs','Jobs','job'],['guide','Guide','book'],['sos','Help','sos']];
 function render(){
