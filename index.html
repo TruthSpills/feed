@@ -397,7 +397,7 @@ function checkoutUrl() {
  if (code) url.searchParams.set('ref', code);
  return url.href;
 }
-const purchaseLink = () => '<a class="btn" data-checkout href="'+checkoutUrl()+'">Get the bundle · £17</a>';
+const purchaseLink = () => '<a class="btn" data-checkout href="'+checkoutUrl()+'">Get the bundle · £22</a>';
 document.addEventListener('click', event => {
  if (event.target.closest('[data-forget-creator]')) {
   storeCreator('off');
