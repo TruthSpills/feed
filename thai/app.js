@@ -1,4 +1,4 @@
-(() => {
+function startThai() {
   const { categories, phrases, prices } = CONTENT;
   const element = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -267,4 +267,13 @@
     renderPhrase();
   }
   openMode(params.get('game') === 'price' ? 'prices' : 'phrasebook');
-})();
+}
+
+// Older cached copies of this page did not load the shared phrase file, so fetch it when it is missing.
+if (typeof CONTENT === 'object') startThai();
+else {
+  const data = document.createElement('script');
+  data.src = '/thai/phrases.js?v=20261202';
+  data.onload = startThai;
+  document.head.append(data);
+}
