@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170c1b">
+<meta name="description" content="Listen to useful Thai phrases and practise hearing prices with Hack Thai Phuket.">
+<title>Speak Thai · Hack Thai Phuket</title>
+<link rel="icon" href="/img/sunset-180.png">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #170c1b;
+  --panel: #231329;
+  --button: #35203e;
+  --line: #715071;
+  --text: #fff1e5;
+  --muted: #e0c7df;
+  --gold: #ffc390;
+  --grad: linear-gradient(106deg, #ffad77, #f386b1 75%, #dda5fa);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+button, select, a { font: inherit; }
+button, select {
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--button);
+  color: var(--text);
+}
+button { cursor: pointer; font-weight: 740; }
+button[aria-pressed="true"] { background: #564065; border-color: #eeb4ec; }
+button:disabled { cursor: default; opacity: .62; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+a { color: var(--gold); }
+.wrap { max-width: 580px; margin: 0 auto; }
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 11px;
+  border-bottom: 1px solid #51314b;
+  background: #25132b;
+}
+header img { flex: none; display: block; width: 45px; height: auto; }
+.back { display: inline-flex; min-height: 44px; align-items: center; padding-right: 6px; font-weight: 720; text-decoration: none; }
+main { padding: 0 16px calc(26px + env(safe-area-inset-bottom)); }
+.hero { padding: 25px 0 16px; }
+h1 { margin-bottom: 7px; font-size: clamp(30px, 7.6vw, 43px); line-height: 1.08; letter-spacing: -.03em; }
+h2 { font-size: 20px; line-height: 1.26; }
+.sub, .hint { color: var(--muted); }
+.hint { font-size: 14px; }
+.kicker { color: var(--gold); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 15px; }
+.card { padding: 15px; margin-top: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.categories, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.categories button { flex: 1 0 auto; font-size: 14px; }
+.picker { display: grid; gap: 5px; margin-top: 13px; }
+.picker select { width: 100%; }
+.ending { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 13px; }
+.ending > span { color: var(--muted); margin-right: 4px; }
+.ending button { min-width: 68px; }
+.actions { margin-top: 12px; }
+.primary { color: #221225; background: var(--grad); border-color: #ffbc9a; }
+.thai { display: block; font-size: clamp(27px, 6.3vw, 36px); line-height: 1.45; overflow-wrap: anywhere; }
+.translation { margin-top: 4px; }
+#phrase-heading, #price-title { scroll-margin-top: 12px; }
+.score-line { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; }
+.score { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+.answers button { font-size: 17px; font-variant-numeric: tabular-nums; padding-inline: 3px; }
+.answers .correct:disabled { background: #254737; border-color: #98dea7; opacity: 1; }
+.answers .incorrect:disabled { background: #552e4d; border-color: #ffacc5; opacity: 1; }
+#price-feedback { min-height: 1.5em; }
+#price-thai { margin-top: 8px; }
+#sound-help, #status { margin-top: 10px; }
+#status:empty { margin: 0; }
+dialog {
+  width: min(90vw, 540px);
+  border: 1px solid #bc8fbc;
+  border-radius: 17px;
+  background: #2c1731;
+  color: var(--text);
+  padding: 23px 18px;
+  text-align: center;
+}
+.lock h2 { margin-bottom: 6px; }
+.lock ul { margin: 10px 0 14px; padding-left: 20px; color: var(--muted); }
+.lock li { margin: 3px 0; }
+.lock .buy { display: flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 12px; font-weight: 800; text-decoration: none; color: #221225; background: var(--grad); }
+.lock .owned { display: block; margin-top: 10px; text-align: center; font-size: 14px; }
+.today { margin-top: 13px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; color: var(--muted); }
+dialog::backdrop { background: #160919df; }
+dialog .thai { font-size: clamp(38px, 9vw, 62px); margin-bottom: 18px; }
+</style>
+<script src="phrases.js?v=20261202b" defer></script>
+<script src="app-preview.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" id="back" href="/#home">‹ Hack Thai</a>
+  <img src="/img/logo.webp" width="175" height="180" alt="Hack Thai Phuket">
+</header>
+<main>
+  <div class="hero">
+    <p class="kicker">Thai Missions · Free</p>
+    <h1>Speak Thai in Phuket</h1>
+    <p class="sub">Find the words for your first taxi, market or meal.</p>
+  </div>
+  <nav class="modes" aria-label="Practice options">
+    <button type="button" id="open-phrases" aria-controls="phrasebook" aria-pressed="true">Phrasebook</button>
+    <button type="button" id="open-prices" aria-controls="prices" aria-pressed="false">Hear the Price</button>
+  </nav>
+
+  <section id="phrasebook" aria-label="Thai phrasebook">
+    <div class="categories" id="categories" aria-label="Phrase categories" role="group"></div>
+    <div class="card lock" id="phrase-lock" hidden>
+      <h2 id="lock-title"></h2>
+      <p class="hint">Get every phrase with audio in the Hack Thai bundle, along with the Arrival Kit, Island Map and Creator Maps.</p>
+      <ul id="lock-list"></ul>
+      <a class="buy" id="lock-buy" href="https://www.truth-spills.com/hack-thai?buy=book">Get the bundle · £22</a>
+      <a class="owned" href="https://www.truth-spills.com/hack-thai">Already bought? Open my guide</a>
+    </div>
+    <div id="phrase-open">
+    <p class="today" id="today-note" hidden></p>
+    <div class="picker">
+      <label for="phrase-select">Choose a phrase</label>
+      <select id="phrase-select"></select>
+    </div>
+    <div class="ending" role="group" aria-label="Polite ending">
+      <span>Polite ending</span>
+      <button type="button" data-ending="ka" aria-pressed="true"><span lang="th">ค่ะ</span> kha</button>
+      <button type="button" data-ending="krub" aria-pressed="false"><span lang="th">ครับ</span> khrap</button>
+    </div>
+    <div class="card">
+      <h2 id="phrase-heading"></h2>
+      <strong class="thai" id="phrase-thai" lang="th"></strong>
+      <p class="hint" id="phrase-reading"></p>
+      <div class="actions">
+        <button type="button" class="primary" data-listen="1">Listen</button>
+        <button type="button" data-listen="0.78">Slow</button>
+        <button type="button" id="show-thai">Show Thai</button>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="prices" aria-labelledby="price-title" hidden>
+    <div class="card">
+      <div class="score-line">
+        <h2 id="price-title">Hear the Price</h2>
+        <p class="score" id="price-score"></p>
+      </div>
+      <p class="hint" id="price-prompt">Listen to the price in Thai, then pick the amount in baht.</p>
+      <div class="actions" id="price-audio">
+        <button type="button" class="primary" data-listen="1">Listen</button>
+        <button type="button" data-listen="0.78">Slow</button>
+      </div>
+      <div class="answers" id="price-answers" role="group" aria-label="Choose the price"></div>
+      <p id="price-feedback" role="status"></p>
+      <p class="thai" id="price-thai" lang="th" hidden></p>
+      <div class="actions">
+        <button type="button" id="skip-price" hidden>Skip this price</button>
+        <button type="button" class="primary" id="next-price" hidden>Next price</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="hint" id="status" role="status"></p>
+  <button type="button" id="sound-help" hidden>Try phone voice</button>
+  <audio preload="none"></audio>
+  <dialog aria-labelledby="large-thai">
+    <p class="thai" id="large-thai" lang="th"></p>
+    <form method="dialog"><button type="submit">Done</button></form>
+  </dialog>
+  <noscript>Turn on JavaScript to use the phrasebook and price game.</noscript>
+</main>
+</div>
+</body>
+</html>
