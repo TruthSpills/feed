@@ -104,6 +104,15 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffc27a3
 .trip form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:11px}
 .trip input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;height:auto;min-height:52px;line-height:1.5;text-align:center;padding:12px 40px 12px 40px;overflow:visible;border-radius:14px;border:1px solid var(--line2);
  background:#0f0610;color:var(--tx);font:inherit;font-size:16px;color-scheme:dark}
+.tp{margin-top:14px;padding-top:13px;border-top:1px solid var(--line2)}
+.tp .tk{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.tp .th{font-size:25px;font-weight:800;line-height:1.35;margin-top:5px}
+.tp .rd{color:#efdbd0;font-size:14px}
+.tp .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tp .row .btn{width:auto;flex:1 1 auto}
+.tp .offer{margin:9px 0 0}
+.tp .done{color:#a7e3b3;font-size:12.5px;font-weight:700;display:block;margin-top:2px}
+.tp .note{color:var(--mut);font-size:12.5px;margin-top:7px}
 .trip .edit{position:absolute;top:13px;right:13px;font-size:13px;font-weight:700;color:var(--dim);padding:5px 7px}
 /* offers */
 .offer{display:flex;gap:13px;align-items:center;background:var(--s1);border:1px solid var(--line2);
@@ -269,6 +278,7 @@ footer{padding:22px 18px 10px;color:var(--dim);font-size:12px;text-align:center;
 <main id="main"></main>
 </div>
 <nav><div class="inner" id="nav"></div></nav>
+<script src="thai/phrases.js"></script>
 <script>
 let DL=null;
 try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
@@ -294,6 +304,7 @@ const I={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/>',
  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  star:'<polygon points="12 3 14.6 9 21 9.6 16 14 17.5 20.5 12 17 6.5 20.5 8 14 3 9.6 9.4 9"/>'};
+I.play='<path d="M8 5.5v13l11-6.5z"/>';
 I.x='<path d="M18 6 6 18M6 6l12 12"/>';
 I.down='<path d="M12 4v12"/><path d="m7 12 5 5 5-5"/><path d="M5 20h14"/>';
 I.night='<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
@@ -531,6 +542,85 @@ function tripMsg(n){return n>60?'Plenty of time. Start shaping the trip.':n>=30?
  n>=14?'Two weeks out. Get the big bookings done.':n>=7?'Final stretch — sort your eSIM and transfer.':
  n>=2?'Almost there. Pack and screenshot your essentials.':n===1?'Tomorrow!':n===0?'Today’s the day. Welcome to Phuket.':
  'Make the most of it.'}
+/* ---------- countdown plan: Thai phrase a day, transfer and eSIM nudges ---------- */
+const PH=(typeof CONTENT==='object'&&CONTENT&&CONTENT.phrases)||{};
+// Index = days left before landing. The most useful phrases land closest to the flight.
+const DAY_PHRASE=['hello','hello','thanks','how-much','too-expensive','go-here','excuse-me','dont-understand','toilet','water','bill','no-spice','card','help','speak-slowly','order-this','menu','far','turn-left','turn-right','goodbye'];
+const ESIM=OFFERS[0];
+function thaiEnding(){try{return localStorage.getItem('ht_thai_ending')==='krub'?'krub':'ka'}catch(e){return 'ka'}}
+function phraseKeyFor(d){
+ if(d>=0&&d<=20)return DAY_PHRASE[d];
+ const k=d>20?d:1-d; return DAY_PHRASE[1+((k-1)%20)];
+}
+function phraseLink(key,from){
+ const u=new URL('/thai/',location.origin);u.searchParams.set('phrase',key);u.searchParams.set('from',from);
+ const c=savedCreator(); if(c)u.searchParams.set('ref',c);
+ return u.href;
+}
+function landDate(){const[y,m,d]=TRIP.date.split('-').map(Number);return new Date(y,m-1,d)}
+function transferText(){return 'Hi Truth, I’d like to book an airport transfer. I land in Phuket on '+jd(TRIP.date)+'.'}
+function tripDone(k){return !!store.get('tripdone',{})[TRIP.date+':'+k]}
+function markTripDone(k){const d=store.get('tripdone',{});d[TRIP.date+':'+k]=1;store.set('tripdone',d)}
+function tripPlan(n){
+ const key=phraseKeyFor(n), p=PH[key];
+ let h='';
+ if(p){const e=thaiEnding();
+  h+=`<div class="tp"><div class="tk">${n>0?'Thai phrase for today':n===0?'Your first Thai phrase':'Thai phrase for today'}</div>
+   <div class="th" lang="th">${esc(p[e])}</div><div class="rd">${esc(p.reading+(e==='ka'?' kha':' khrap'))} · ${esc(p.english)}</div>
+   <div class="row"><button class="btn ghost sm" type="button" data-tpplay="${key}">${ic('play')}Listen</button>
+   <a class="btn ghost sm" href="${esc(phraseLink(key,'home'))}">More phrases</a></div></div>`;}
+ if(n>=1&&n<=21){const done=tripDone('transfer');
+  h+=`<div class="tp"><div class="tk">${n<=7?'Do this now':'Book before you fly'}</div>
+   <a class="offer" data-tptask="transfer" href="${WA}?text=${encodeURIComponent(transferText())}" target="_blank" rel="noopener"><span class="ic">${ic('car')}</span>
+   <span class="t"><b>Book your airport transfer</b><small>Door to door, no taxi haggling. Send me your flight.${done?'<span class="done">✓ Request sent</span>':''}</small></span><span class="go" aria-hidden="true">›</span></a>`;
+  if(n<=10){const sd=tripDone('esim');
+   h+=`<a class="offer" data-tptask="esim" href="${ESIM.u}" target="_blank" rel="noopener sponsored"><span class="ic">${ic('sim')}</span>
+   <span class="t"><b>Set up your eSIM</b><small>Skip the airport SIM queue. Use code TRUTHSPILLS.${sd?'<span class="done">✓ Opened</span>':''}</small></span><span class="go" aria-hidden="true">›</span></a>`;}
+  h+='</div>';}
+ if(n>=2)h+=`<div class="tp"><button class="btn sm" type="button" data-tpcal>${ic('cal')}Remind me daily in my calendar</button>
+   <p class="note">Adds a Thai phrase a day until you land, plus your transfer and eSIM reminders. Delete them any time.</p></div>`;
+ return h;
+}
+function playPhrase(key){
+ const e=thaiEnding(), p=PH[key]; if(!p)return;
+ const a=new Audio('/thai/'+key+'-'+e+'.mp3');
+ a.play().catch(()=>{try{const v=(speechSynthesis.getVoices()||[]).find(x=>/^th/i.test(x.lang));if(!v)return;
+  const u=new SpeechSynthesisUtterance(p[e]);u.voice=v;u.lang=v.lang;u.rate=.85;speechSynthesis.speak(u)}catch(_){}});
+}
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsFold(line){const enc=new TextEncoder();let out='',cur='',n=0;
+ for(const ch of line){const b=enc.encode(ch).length;if(n+b>74){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+function icsDay(dt){return dt.getFullYear()+String(dt.getMonth()+1).padStart(2,'0')+String(dt.getDate()).padStart(2,'0')}
+function tripCalendar(){
+ const n=tripDays(); if(n===null||n<2)return null;
+ const L=landDate(), e=thaiEnding(), ev=[];
+ const day=d=>{const x=new Date(L);x.setDate(x.getDate()-d);return x};
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const add=(when,hour,id,title,desc,url)=>ev.push(['BEGIN:VEVENT','UID:hackthai-'+TRIP.date+'-'+id+'@hackthai.com','DTSTAMP:'+stamp,
+  'DTSTART:'+icsDay(when)+'T'+String(hour).padStart(2,'0')+'0000','DURATION:PT10M','SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(desc),
+  'URL:'+url,'CATEGORIES:Hack Thai','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT']);
+ for(let d=Math.min(n-1,20);d>=1;d--){const key=phraseKeyFor(d),p=PH[key];if(!p)continue;const u=phraseLink(key,'calendar');
+  add(day(d),9,'phrase-'+d,'Thai phrase: '+p[e]+' ('+p.reading+(e==='ka'?' kha':' khrap')+')',
+   p.english+(/[.?!]$/.test(p.english)?' ':'. ')+d+(d===1?' day':' days')+' until you land in Phuket. Tap to hear it: '+u,u);}
+ const tDay=n>14?14:n-1, sDay=n>5?5:n-1;
+ add(day(tDay),10,'transfer','Book your Phuket airport transfer','Door to door, no taxi haggling. Message Truth on WhatsApp with your flight: '+WA+'?text='+encodeURIComponent(transferText()),WA);
+ add(day(sDay),11,'esim','Set up your Thailand eSIM','Skip the airport SIM queue. Use code TRUTHSPILLS at checkout: '+ESIM.u,ESIM.u);
+ const welcome=new URL('/',location.origin);const c=savedCreator();if(c)welcome.searchParams.set('ref',c);
+ add(L,8,'landing','Welcome to Phuket','Open Hack Thai for today’s phrase, your map and what’s on: '+welcome.href,welcome.href);
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hack Thai//Countdown//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Hack Thai trip'];
+ ev.forEach(x=>lines.push(...x));lines.push('END:VCALENDAR');
+ return lines.map(icsFold).join('\r\n')+'\r\n';
+}
+function downloadCalendar(btn){
+ const ics=tripCalendar(); if(!ics)return;
+ const note=btn&&btn.parentElement.querySelector('.note');
+ if(IN_APP){if(note)note.innerHTML='Open <b>hackthai.com</b> in Safari or Chrome to add reminders. Instagram’s browser can’t add calendar events.';return}
+ if(IS_IOS){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);}
+ else{const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='hack-thai-reminders.ics';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);}
+ if(note)note.textContent=IS_IOS?'Tap Add All to put the reminders in your calendar.':'Open the downloaded file to add the reminders to your calendar.';
+}
 function tripCard(){
  const n=tripDays();
  if(n===null||tripEdit)return `<div class="trip"><div class="k">Your trip</div>
@@ -545,7 +635,7 @@ function tripCard(){
  return `<div class="trip"><button class="edit" data-tripedit>Edit</button><div class="k">Your trip</div>
   <div class="big"><span class="num"${n<=0?' style="font-size:42px"':''}>${big}</span><span class="unit">${unit}</span></div>
   <p class="msg">${esc(tripMsg(n))}</p>
-  <button class="btn ghost sm share" data-tripshare>${ic('down')}Make my countdown card</button></div>`;
+  <button class="btn ghost sm share" data-tripshare>${ic('down')}Make my countdown card</button>${tripPlan(n)}</div>`;
 }
 
 function tripStory(){
@@ -981,6 +1071,11 @@ document.addEventListener('click',e=>{
  if(t.hasAttribute('data-tripshare')){tripShare();return}
  const ov=t.closest('.shov'); if(ov)ov.remove();
 },true);
+document.addEventListener('click',e=>{
+ const p=e.target.closest&&e.target.closest('[data-tpplay]'); if(p){playPhrase(p.dataset.tpplay);return}
+ const t=e.target.closest&&e.target.closest('[data-tptask]'); if(t){markTripDone(t.dataset.tptask);setTimeout(render,400);return}
+ const c=e.target.closest&&e.target.closest('[data-tpcal]'); if(c){downloadCalendar(c);return}
+});
 document.addEventListener('change',e=>{
  if(e.target.id==='td' && tripOk(e.target.value)){
   tripEdit=true;
