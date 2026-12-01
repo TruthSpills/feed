@@ -1,9 +1,186 @@
 {
  "version": 1,
- "updated": "2026-11-28T09:26:34+07:00",
- "latestBatch": "2026-11-26",
- "count": 30,
+ "updated": "2026-12-01T09:59:56+07:00",
+ "latestBatch": "2026-11-30",
+ "count": 40,
  "jobs": [
+  {
+   "id": "ab869af56b",
+   "added": "2026-11-30",
+   "title": "Junior Linux Kernel Engineer",
+   "company": "Canonical",
+   "category": "Software / Open Source",
+   "level": "Entry",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/149520-junior-linux-kernel-engineer-ubuntu",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "entry"
+   ]
+  },
+  {
+   "id": "121bded4ef",
+   "added": "2026-11-30",
+   "title": "Ubuntu Security Engineer",
+   "company": "Canonical",
+   "category": "Cybersecurity / Open Source",
+   "level": "Mid–Senior",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/149565-ubuntu-security-engineer",
+   "tags": [
+    "security"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "859535e516",
+   "added": "2026-11-30",
+   "title": "Junior Software Engineer",
+   "company": "Emetlab",
+   "category": "AI Data Infrastructure",
+   "level": "Entry",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/emetlab/jobs/junior-software-engineer",
+   "tags": [
+    "dev",
+    "data"
+   ],
+   "levels": [
+    "entry"
+   ]
+  },
+  {
+   "id": "95283db98e",
+   "added": "2026-11-30",
+   "title": "Data Analyst",
+   "company": "Emetlab",
+   "category": "AI Data Infrastructure",
+   "level": "Mid · 2+ yrs",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/emetlab/jobs/data-analyst",
+   "tags": [
+    "data"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "94551afdad",
+   "added": "2026-11-30",
+   "title": "Content Marketer",
+   "company": "Featherless AI",
+   "category": "AI Infrastructure / Marketing",
+   "level": "Mid",
+   "salary": "€3K – €4K / month",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/featherless-ai/jobs/content-marketer-9194782484",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "dd66598596",
+   "added": "2026-11-30",
+   "title": "Systems Engineer",
+   "company": "GitStart",
+   "category": "Software Engineering / Dev Platform",
+   "level": "Mid",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/gitstart/jobs/systems-engineer",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "ff1471e3c7",
+   "added": "2026-11-30",
+   "title": "AI Support Operations Specialist",
+   "company": "SafetyWing",
+   "category": "Insurance / Fintech",
+   "level": "Mid",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/ai-support-operations-specialist-safetywing-4785",
+   "tags": [],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "400b3fb316",
+   "added": "2026-11-30",
+   "title": "Customer Growth Specialist",
+   "company": "Uscreen",
+   "category": "Video SaaS / Customer Success",
+   "level": "Mid · 3–5 yrs",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/customer-growth-specialist-uscreen-7419",
+   "tags": [],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "f55bbee18c",
+   "added": "2026-11-30",
+   "title": "GRC Analyst",
+   "company": "Supabase",
+   "category": "Developer Tools / Compliance",
+   "level": "Mid · 3+ yrs",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/grc-analyst-supabase-129",
+   "tags": [
+    "security"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "9d8fb2e46c",
+   "added": "2026-11-30",
+   "title": "Revenue Operations Administrator",
+   "company": "Kinsta",
+   "category": "Web Hosting / RevOps",
+   "level": "Entry–Mid · 2–4 yrs",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/revenue-operations-administrator-kinsta-7006",
+   "tags": [],
+   "levels": [
+    "entry",
+    "mid"
+   ]
+  },
   {
    "id": "f7fe44b666",
    "added": "2026-11-26",
