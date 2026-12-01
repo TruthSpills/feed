@@ -89,11 +89,17 @@ dialog {
   padding: 23px 18px;
   text-align: center;
 }
+.lock h2 { margin-bottom: 6px; }
+.lock ul { margin: 10px 0 14px; padding-left: 20px; color: var(--muted); }
+.lock li { margin: 3px 0; }
+.lock .buy { display: flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 12px; font-weight: 800; text-decoration: none; color: #221225; background: var(--grad); }
+.lock .owned { display: block; margin-top: 10px; text-align: center; font-size: 14px; }
+.today { margin-top: 13px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; color: var(--muted); }
 dialog::backdrop { background: #160919df; }
 dialog .thai { font-size: clamp(38px, 9vw, 62px); margin-bottom: 18px; }
 </style>
-<script src="phrases.js?v=20261202" defer></script>
-<script src="app.js?v=20261202" defer></script>
+<script src="phrases.js?v=20261202b" defer></script>
+<script src="app.js?v=20261202b" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -114,6 +120,15 @@ dialog .thai { font-size: clamp(38px, 9vw, 62px); margin-bottom: 18px; }
 
   <section id="phrasebook" aria-label="Thai phrasebook">
     <div class="categories" id="categories" aria-label="Phrase categories" role="group"></div>
+    <div class="card lock" id="phrase-lock" hidden>
+      <h2 id="lock-title"></h2>
+      <p class="hint">Get every phrase with audio in the Hack Thai bundle, along with the Arrival Kit, Island Map and Creator Maps.</p>
+      <ul id="lock-list"></ul>
+      <a class="buy" id="lock-buy" href="https://www.truth-spills.com/hack-thai?buy=book">Get the bundle · £22</a>
+      <a class="owned" href="https://www.truth-spills.com/hack-thai">Already bought? Open my guide</a>
+    </div>
+    <div id="phrase-open">
+    <p class="today" id="today-note" hidden></p>
     <div class="picker">
       <label for="phrase-select">Choose a phrase</label>
       <select id="phrase-select"></select>
@@ -132,6 +147,7 @@ dialog .thai { font-size: clamp(38px, 9vw, 62px); margin-bottom: 18px; }
         <button type="button" data-listen="0.78">Slow</button>
         <button type="button" id="show-thai">Show Thai</button>
       </div>
+    </div>
     </div>
   </section>
 

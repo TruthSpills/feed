@@ -39,8 +39,27 @@ function startThai() {
     return button;
   }
 
+  // Basics is free. The other sets are part of the paid bundle; today's phrase stays open as a taster.
+  const FREE = new Set(['basics']);
+  const todayKey = Object.hasOwn(phrases, params.get('phrase') || '') ? params.get('phrase') : null;
+  const isLocked = id => !FREE.has(id);
+
+  function creatorCode() {
+    const ok = code => /^[A-Z0-9]{2,32}$/.test(code || '') ? code : null;
+    let stored = null;
+    try { stored = localStorage.getItem('ht_creator_v2'); } catch { /* Cookie below. */ }
+    if (!stored) stored = (document.cookie.split('; ').find(c => c.startsWith('ht_creator_v2=')) || '').split('=')[1];
+    if (stored === 'off') return null;
+    return ok(stored) || ok(ref);
+  }
+  const bundle = new URL('https://www.truth-spills.com/hack-thai');
+  bundle.searchParams.set('buy', 'book');
+  if (creatorCode()) bundle.searchParams.set('ref', creatorCode());
+  element('lock-buy').href = bundle.href;
+
   for (const [id, [label]] of Object.entries(categories)) {
-    const button = makeButton(label);
+    const button = makeButton(isLocked(id) ? label + ' 🔒' : label);
+    if (isLocked(id)) button.setAttribute('aria-label', label + ', in the bundle');
     button.dataset.category = id;
     button.addEventListener('click', () => openCategory(id));
     categoryButtons.append(button);
@@ -61,7 +80,26 @@ function startThai() {
     for (const button of categoryButtons.children) {
       button.setAttribute('aria-pressed', String(button.dataset.category === id));
     }
-    phraseSelect.replaceChildren(...categories[id][1].map(key => new Option(phrases[key].english, key)));
+    const [label, keys] = categories[id];
+    const taster = isLocked(id) && keys.includes(todayKey);
+    element('phrase-lock').hidden = !isLocked(id) || taster;
+    element('phrase-open').hidden = isLocked(id) && !taster;
+    element('today-note').hidden = !taster;
+    if (isLocked(id) && !taster) {
+      element('lock-title').textContent = `${label} phrases are in the bundle`;
+      element('lock-list').replaceChildren(...keys.map(key => {
+        const item = document.createElement('li');
+        item.textContent = phrases[key].english;
+        return item;
+      }));
+      return;
+    }
+    if (taster) {
+      element('today-note').replaceChildren(`Today’s free phrase. The rest of ${label} is in the bundle. `,
+        Object.assign(document.createElement('a'), { href: bundle.href, textContent: 'Unlock it · £22' }));
+    }
+    const shown = taster ? [todayKey] : keys;
+    phraseSelect.replaceChildren(...shown.map(key => new Option(phrases[key].english, key)));
     renderPhrase();
   }
 
