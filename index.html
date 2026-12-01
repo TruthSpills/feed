@@ -201,7 +201,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffc27a3
  padding:2px 7px;vertical-align:2px}
 .wheelc .pad svg{width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:2}
 .phot{display:block;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line2);
- border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+ border-radius:var(--r);overflow:hidden;margin-bottom:10px;color:inherit;text-decoration:none}
 .phot figure{position:relative;margin:0}
 .phot figure img{display:block;width:100%;height:auto}
 .phot figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 7px;font-size:9.5px;
@@ -857,11 +857,14 @@ document.addEventListener('input', event => {
 document.addEventListener('click', event => {
  if (event.target.closest('[data-print-runway]')) window.print();
 });
-function thaiPracticeLink(source, label, description, section) {
+function thaiPracticeLink(source, label, description, section, opts = {}) {
  const query = new URLSearchParams({from:source});
  const creator = savedCreator();
  if (creator) query.set('ref', creator);
  if (section) query.set('section', section);
+ if (opts.phrase) query.set('phrase', opts.phrase);
+ if (opts.photo) return `<a class="phot" href="/thai/?${query}"><figure><img src="img/thai-missions-phuket.webp" alt="Phuket street market" width="500" height="262" loading="lazy" decoding="async"></figure>
+  <span class="pc"><b>${label}</b><small>${description}</small><i aria-hidden="true">&rsaquo;</i></span></a>`;
  return `<a class="offer" href="/thai/?${query}"><span class="t"><b>${label}</b><small>${description}</small></span><span class="go" aria-hidden="true">›</span></a>`;
 }
 
@@ -879,7 +882,7 @@ V.home=()=>`<picture><source srcset="img/hackthai-cover.avif" type="image/avif">
  ${tripCard()}
  <div class="body"><button class="offer" data-go="naka-market"><span class="t"><b>Naka Weekend Market</b><small>Open the map pin or show your driver the address in Thai</small></span><span class="go">›</span></button></div>
  <div class="body"><button class="offer" data-go="area-map"><span class="t"><b>Explore the free Phuket area map</b><small>Tap Bang Tao or another area for Google Maps</small></span><span class="go" aria-hidden="true">›</span></button></div>
- <div class="body">${thaiPracticeLink('home','Speak Thai in Phuket','Free Thai basics with audio and the Hear the Price game')}</div>
+ <div class="body">${thaiPracticeLink('home','Learn to speak Thai','Free Thai basics with audio and the Hear the Price game','',{photo:true})}</div>
 
  <h2>Phuket through their eyes</h2><section class="body creator-preview" aria-label="Creator Maps preview">
  <p>Meet the creators inside the bundle. Open their profiles, then explore their Phuket maps.</p>
@@ -934,7 +937,7 @@ V['area-map']=()=>`<div class="hero"><div class="kick">Free island map</div><h1>
 V['naka-market']=()=>`<div class="hero"><div class="kick">Wichit · Phuket</div><h1>Naka Weekend Market</h1></div>
  <div class="body"><div class="card"><h3>Show your driver</h3><p lang="th" style="font-size:1.6rem">ไปตลาดนาคา ภูเก็ต</p>
  <p>Please take me to Naka Market, Phuket.</p><a class="btn" href="https://www.google.com/maps/place/Naka+Weekend+Market/@7.8807253,98.3656356,17z/data=!3m1!4b1!4m6!3m5!1s0x305031dbd40261d3:0x53b5617aecb68bf6!8m2!3d7.8807253!4d98.3656356!16s%2Fg%2F11b7cdk_qy?entry=ttu&amp;g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Open the market in Maps</a></div></div>
- <div class="body">${thaiPracticeLink('naka-market','Practise market phrases','Hear how to ask the price in Thai','market')}</div>
+ <div class="body">${thaiPracticeLink('naka-market','Practise market phrases','Hear how to ask the price in Thai','',{phrase:'how-much'})}</div>
  ${buyBand('Explore the rest of the Island Map','Find more markets, beaches and places to eat by area. The bundle includes the Arrival Kit for your first days in Phuket.')}
  ${foot()}`;
 V.tours=()=>`<picture><source srcset="img/hero-strip.avif" type="image/avif"><img class="cover" src="img/hero-strip.webp" alt="Muay Thai, longtail boat and a scooter on a Phuket beach" width="1000" height="270" fetchpriority="high"></picture>
@@ -1006,7 +1009,7 @@ V.guide=()=>`<div class="hero"><div class="kick">The Arrival Kit</div><h1>What�
  <p class="sub">66 pages, ten sections. Here’s every page — the padlocked ones open when you get the kit.</p></div>
  ${assessmentSection()}
  <h2>Free to read<span class="free-tag">Free</span></h2><div class="body">
- ${thaiPracticeLink('guide','Speak Thai in Phuket','Listen, show the Thai text or try Hear the Price')}
+ ${thaiPracticeLink('guide','Learn to speak Thai','Listen, show the Thai text or try Hear the Price','',{photo:true})}
  ${FREEBIES.map(f=>`<div class="card"><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p>
   ${f.link?`<a class="btn ghost sm" style="margin-top:12px" href="${f.link[0]}" target="_blank" rel="noopener">${esc(f.link[1])}</a>`:''}</div>`).join('')}</div>
  <h2>A real page from the kit<span class="free-tag">Free</span></h2><div class="body">
