@@ -875,7 +875,7 @@ V.jobs=()=>{const L=JOBS.jobs||[];
    <div class="co">${esc(j.company)}</div>
    <div class="tg"><span>${esc(j.category||'')}</span><span>${esc(j.level||'')}</span></div>
    ${j.salary?`<div class="sal">${esc(j.salary)}</div>`:'<div class="sal un">Salary not listed</div>'}
-   <a class="btn ghost sm" style="margin-top:12px" href="${esc(j.url)}" target="_blank" rel="noopener">View job</a></div>`).join('')
+   <button type="button" class="btn ghost sm" style="margin-top:12px" data-lock>${ic('lock')}Unlock apply links</button></div>`).join('')
   +`<button class="lock" data-lock style="margin-top:4px"><span class="ln">See the latest remote roles inside the kit</span><span class="pad">${ic('lock')}</span></button>
   ${buyBand('Every remote job, every week','The full list with apply links, updated as new roles come in \u2014 plus the rest of the kit.')}`
   :'<div class="card"><p>Loading jobs… if this stays here, check your connection.</p></div>'}
