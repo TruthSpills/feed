@@ -271,7 +271,7 @@ footer{padding:22px 18px 10px;color:var(--dim);font-size:12px;text-align:center;
 .places-preview:before{content:"";position:absolute;inset:0;z-index:-1;background:url("phuket-areas.jpg") center 29%/100% auto no-repeat;opacity:.48}
 .places-preview span{position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:#74195c;color:white;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:bold}
 
-.bundle-intro{margin-top:0;text-align:left}.bundle-intro ul{padding-left:20px;color:var(--mut);font-size:14px;line-height:1.6;margin:15px 0 20px}.bundle-intro li+li{margin-top:8px}.bundle-intro .btn{width:100%;text-align:center}.creator-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.creator-preview-card{font:inherit;text-align:center;color:var(--tx);display:flex;align-items:center;flex-direction:column;gap:9px;width:100%;cursor:pointer;padding:18px 12px}.creator-preview-card img{border-radius:50%;object-fit:cover;width:80px;height:80px}.creator-preview-card:first-child img{object-position:70% 60%}.creator-preview-card small{color:var(--mut)}.creator-preview-card>span{font-size:12px;color:var(--gold)}
+.bundle-intro{margin-top:0;text-align:left}.bundle-intro ul{padding-left:20px;color:var(--mut);font-size:14px;line-height:1.6;margin:15px 0 20px}.bundle-intro li+li{margin-top:8px}.bundle-intro .btn{width:100%;text-align:center}.creator-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.creator-preview-card{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:12px 16px;padding:16px}.creator-preview-card img{border-radius:50%;object-fit:cover;width:70px;height:70px}.creator-day-copy small{display:block;color:var(--mut);margin-top:4px}.creator-day-actions{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}.creator-day-actions a{display:inline-flex;align-items:center;min-height:44px}.creator-day-actions a:last-child{font-size:14px;color:var(--gold)}
 </style></head><body>
 <div class="wrap">
 <header><button class="hback" id="hback" aria-label="Back" hidden>&lsaquo;</button><img class="logo" src="img/logo.webp" alt="Hack Thai Phuket" width="175" height="180"><span class="free">Free</span><button class="dlapp" id="dlapp" type="button">Download app</button></header>
@@ -821,6 +821,23 @@ const buyBand=(t,p)=>`<div class="buy"><b>${esc(t)}</b><p>${esc(p)}</p>
  ${purchaseLink()}<div class="price">One payment · Arrival Kit, Island Map and Creator Maps</div>${memberLink}</div>`;
 
 const V={};
+const sharedDays = {"janelle": {"creator": "Janelle Ciara", "ref": "JANELLETHAI", "title": "Kathu reset & market night", "stops": [{"name": "Bang Wad Reservoir", "label": "Morning walk", "time": "45–60 min", "distance": "", "map": "https://www.google.com/maps/search/?api=1&query=7.8896%2C98.3315"}, {"name": "Divine Diva · Kathu", "label": "Facial or massage", "time": "60–90 min", "distance": "2.5 km pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.8991875%2C98.3519375"}, {"name": "Soléa Studio Phuket", "label": "Nails", "time": "2–3 hours", "distance": "700 m pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.899209%2C98.358192"}, {"name": "Chillva Market", "label": "Market supper", "time": "45–90 min", "distance": "1.9 km pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.907278%2C98.37365"}], "tip": "Book both beauty stops ahead and check the market’s opening day."}, "jayded": {"creator": "Jayded", "ref": "JAYDED", "title": "Patong polish to dance floor", "stops": [{"name": "Sugar Nail Art 1", "label": "Nails", "time": "2–3 hours", "distance": "", "map": "https://www.google.com/maps/search/?api=1&query=7.895882%2C98.3020772"}, {"name": "OGGI – Soi Sansabai", "label": "Lunch near Bangla", "time": "60–90 min", "distance": "350 m pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.8927246%2C98.3011603"}, {"name": "KUDO Beach Club", "label": "Beachfront pool", "time": "2–3 hr", "distance": "700 m pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.89499%2C98.29529"}, {"name": "BOA Club Phuket", "label": "Nightclub", "time": "1–2 hr", "distance": "150 m pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.8937321%2C98.2961691"}], "tip": "Book nails first. Check beach club entry and the BOA line-up for your date."}};
+for (const [slug,day] of Object.entries(sharedDays)) {
+ const publicPath='/days/'+slug+'/';
+ V['day-'+slug]=()=>`<div class="hero"><div class="kick">${esc(day.creator)} · Phuket</div><h1>${esc(day.title)}</h1><p class="sub">Four stops. Tap a place for the pin and suggested visit.</p></div>
+ <div class="body"><p>${esc(day.tip)}</p>${day.stops.map((s,i)=>`<details class="card"><summary><b>${i+1}. ${esc(s.name)}</b> · ${esc(s.label)}</summary><p>Allow ${esc(s.time)}${s.distance?' · '+esc(s.distance)+' from the previous stop':''}.</p><a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(s.map)}">Open Google Maps pin ↗</a></details>`).join('')}
+ <p><a class="btn" href="${publicPath}guide.html">Open driver cards &amp; Thai audio</a></p><div class="row"><a class="btn ghost sm" href="${publicPath}guide.html" download="Hack-Thai-${slug}-day.html">Download interactive day</a><button class="btn" data-send-day="${slug}">Send this day</button><a class="btn ghost sm" href="${publicPath}story.jpg" download="hack-thai-${slug}-story.jpg">Save Story card</a></div>
+ <p data-share-feedback role="status"></p><h2>Make this day yours</h2><p>In the bundle, open Creator Maps → Plan a day with the creators → ${esc(day.title)}. Choose “Use this day” to save it and mix in your own stops.</p><a class="btn" href="${ACCESS}?buy=book&amp;ref=${day.ref}">Unlock the day planner</a> ${memberLink}</div>${foot()}`;
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-send-day]');if(!b)return;
+ const slug=b.dataset.sendDay,day=sharedDays[slug],url=new URL('/card/'+slug+'/',location.origin).href;
+ const status=document.querySelector('[data-share-feedback]');
+ if(navigator.share){try{await navigator.share({title:day.title,url});return}catch(error){if(error.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);status.textContent='Day link copied.'}
+ catch{const field=document.createElement('input');field.readOnly=true;field.value=url;field.setAttribute('aria-label','Link to share');status.replaceChildren(field);field.select()}
+});
+
 const runwayGroups = [
  ['Setup costs', ['Flights, deposits and move-in costs', 'Entry paperwork and initial cover']],
  ['Monthly costs', ['Housing and utilities', 'Food, transport, work setup and health cover', 'UK commitments you’ll still pay']],
@@ -884,12 +901,12 @@ V.home=()=>`<picture><source srcset="img/hackthai-cover.avif" type="image/avif">
  <div class="body"><button class="offer" data-go="area-map"><span class="t"><b>Explore the free Phuket area map</b><small>Tap Bang Tao or another area for Google Maps</small></span><span class="go" aria-hidden="true">›</span></button></div>
  <div class="body">${thaiPracticeLink('home','Learn to speak Thai','Free Thai basics with audio and the Hear the Price game','',{photo:true})}</div>
 
- <h2>Phuket through their eyes</h2><section class="body creator-preview" aria-label="Creator Maps preview">
- <p>Meet the creators inside the bundle. Open their profiles, then explore their Phuket maps.</p>
- <div class="creator-preview-grid">
- <button type="button" class="card creator-preview-card" data-lock><img src="https://ugc.production.linktr.ee/bdf637e0-1255-4728-b586-b77dccbcd881_F3776161-3A5B-462B-AE10-50B654E0DB7E.jpeg?io=true&amp;size=avatar-v3_0" alt="Janelle Ciara" width="96" height="96" loading="lazy" referrerpolicy="no-referrer"><b>Janelle Ciara</b><small>Profile + Phuket map</small><span>Included in the bundle →</span></button>
- <button type="button" class="card creator-preview-card" data-lock><img src="img/jayded-featured.webp" alt="Jayded" width="96" height="96" loading="lazy"><b>Jayded</b><small>Profile + Phuket map</small><span>Included in the bundle →</span></button>
- </div></section>
+ <h2 id="creator-days-title">Phuket through their eyes</h2><section class="body creator-preview" aria-labelledby="creator-days-title">
+ <div class="creator-preview-grid">${Object.entries(sharedDays).map(([slug,day]) => `<article class="card creator-preview-card">
+ <img src="${slug === 'janelle' ? 'days/janelle/portrait.webp' : 'img/jayded-featured.webp'}" alt="" width="80" height="80" loading="lazy">
+ <div class="creator-day-copy"><b>${day.creator}’s free day</b><small>${day.title}</small></div>
+ <div class="creator-day-actions"><a class="btn" href="/days/${slug}/guide.html" download="Hack-Thai-${slug}-day.html" aria-label="Download ${day.creator}’s interactive day guide">Download interactive day</a><a href="/days/${slug}/" aria-label="Explore ${day.creator}’s interactive day">Explore this day →</a></div>
+ </article>`).join('')}</div></section>
  <h2>Book it before you land</h2><div class="body">
  <button class="phot" data-go="tours"><figure><picture><source srcset="img/coastroad-cover.avif" type="image/avif"><img src="img/coastroad-cover.webp" alt="Hack Thai Phuket — take the coast road" width="900" height="450" loading="lazy"></picture></figure>
   <span class="pc"><b>Islands, canoes and fight nights</b><small>The days out worth booking before you fly</small><i aria-hidden="true">&rsaquo;</i></span></button>
@@ -912,6 +929,7 @@ V.home=()=>`<picture><source srcset="img/hackthai-cover.avif" type="image/avif">
  <h2>What’s in the full kit</h2><div class="body">
  ${TEASE.slice(0,3).map(([g,items])=>grpBlock(g,items.slice(0,3))).join('')}
  <button class="btn ghost sm" data-go="guide">See everything that’s inside</button></div>
+ <div class="body"><b>Try a creator day</b><p><a href="/days/janelle/">Janelle’s Kathu day</a> · <a href="/days/jayded/">Jayded’s Patong day</a></p></div>
  <h2>Pick your day for you</h2><div class="body">${wheelCard()}</div>
  ${buyBand('66 pages. Written here, not scraped.','Every beach, every scam, what things actually cost, and the stuff nobody tells you until it’s too late.')}
  ${foot()}`;
@@ -1015,6 +1033,7 @@ V.guide=()=>`<div class="hero"><div class="kick">The Arrival Kit</div><h1>What�
  <h2>A real page from the kit<span class="free-tag">Free</span></h2><div class="body">
  <p class="note" style="margin:0 2px 12px">This is one page, exactly as it appears inside. There are 65 more.</p>
  ${sampleCard()}</div>
+ <div class="body"><b>Try a creator day</b><p><a href="/days/janelle/">Janelle’s Kathu day</a> · <a href="/days/jayded/">Jayded’s Patong day</a></p></div>
  <h2>Pick your day for you</h2><div class="body">${wheelCard()}</div>
  <h2>In the full kit</h2><div class="body">
  ${TEASE.map(([g,items])=>grpBlock(g,items)).join('')}</div>
@@ -1051,6 +1070,7 @@ function routeFromHash(){
  return Object.prototype.hasOwnProperty.call(V,route)?route:'home';
 }
 view=routeFromHash();
+if (new URLSearchParams(location.search).get("creatorUpgrade") === "1" && /^day-(janelle|jayded)$/.test(view)) location.replace(ACCESS+"?buy=book&ref="+encodeURIComponent(sharedDays[view.slice(4)].ref));
 try{history.replaceState({...history.state,v:view},'','#'+view)}catch(e){}
 addEventListener('popstate',e=>{
  const ins=document.querySelector('.inst'); if(ins){ins.remove();return}
