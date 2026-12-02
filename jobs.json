@@ -1,9 +1,140 @@
 {
  "version": 1,
- "updated": "2026-12-01T09:59:56+07:00",
- "latestBatch": "2026-11-30",
- "count": 40,
+ "updated": "2026-12-02T22:42:31+07:00",
+ "latestBatch": "2026-12-02",
+ "count": 47,
  "jobs": [
+  {
+   "id": "e938c86ba9",
+   "added": "2026-12-02",
+   "title": "UI/UX Designer",
+   "company": "Emetlab",
+   "category": "AI Data Infrastructure / Design",
+   "level": "Mid (2+ years)",
+   "salary": null,
+   "note": null,
+   "location": "United States only",
+   "url": "https://himalayas.app/companies/emetlab/jobs/ui-ux-designer",
+   "tags": [
+    "design"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "f14f146ef5",
+   "added": "2026-12-02",
+   "title": "Web Engineer (JS, TS, Flutter)",
+   "company": "Canonical",
+   "category": "Software / Open Source",
+   "level": "Entry-level",
+   "salary": "US$48,000–70,000 / yr (US range)",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/165135-web-engineer-js-ts-flutter",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "entry"
+   ]
+  },
+  {
+   "id": "8e96f6e119",
+   "added": "2026-12-02",
+   "title": "Distributed Systems Testing Software Engineer (Python/Go)",
+   "company": "Canonical",
+   "category": "Software / Cloud Infrastructure",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/151013-distributed-systems-testing-software-engineer-python-go",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "1221ceed64",
+   "added": "2026-12-02",
+   "title": "Video Editor",
+   "company": "Winona",
+   "category": "Telehealth / Creative",
+   "level": "Junior–Mid (3+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/video-editor-winona-4102",
+   "tags": [
+    "design"
+   ],
+   "levels": [
+    "entry",
+    "mid"
+   ]
+  },
+  {
+   "id": "0d95c12e2c",
+   "added": "2026-12-02",
+   "title": "2D Designer",
+   "company": "VRChat",
+   "category": "Social VR / Design",
+   "level": "Level not stated",
+   "salary": null,
+   "note": "Quote your hourly rate.",
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/2d-designer-vrchat-8794",
+   "tags": [
+    "design"
+   ],
+   "levels": []
+  },
+  {
+   "id": "3a24b61c53",
+   "added": "2026-12-02",
+   "title": "Graphic Designer",
+   "company": "Aftershoot",
+   "category": "AI Photo Editing / Marketing Design",
+   "level": "3–5 years",
+   "salary": null,
+   "note": "Requires time on site in Delhi.",
+   "location": "Delhi, India (hybrid)",
+   "url": "https://careers.aftershoot.com/o/graphic-designer-1/",
+   "tags": [
+    "design",
+    "marketing"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "dde0c4fdcb",
+   "added": "2026-12-02",
+   "title": "Software Engineer, Storage",
+   "company": "Supabase",
+   "category": "Developer Tools / Databases",
+   "level": "Senior (5+ years)",
+   "salary": null,
+   "note": "Node.js and PostgreSQL.",
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/156940-software-engineer-storage",
+   "tags": [
+    "dev",
+    "data"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
   {
    "id": "ab869af56b",
    "added": "2026-11-30",
