@@ -926,7 +926,7 @@ V.home=()=>`<picture><source srcset="img/hackthai-cover.avif" type="image/avif">
  ${JOBS.jobs.length?`<div class="card"><span class="tag"><span class="dot"></span>Free preview · ${jd(JOBS.latestBatch)}</span>
   ${JOBS.jobs.slice(0,2).map(j=>`<h3 style="margin-top:8px">${esc(j.title)}</h3><div class="co" style="color:var(--gold);font-weight:700;font-size:13.5px">${esc(j.company)}${j.salary?' · '+esc(j.salary.split(' /')[0]):''}</div>`).join('')}
   <button class="btn ghost sm" style="margin-top:13px" data-go="jobs">See this week\u2019s jobs</button></div>`
-  :'<div class="card"><p>Loading this week’s remote jobs…</p></div>'}</div>
+  :'<div class="card"><p>Loading this week’s remote jobs…</p></div>'}<a class="offer" href="/living-budget.html"><span class="t"><b>Could you afford to live in Thailand?</b><small>Plan your monthly budget in pounds or baht</small></span><span class="go" aria-hidden="true">›</span></a></div>
  <h2>What’s in the full kit</h2><div class="body">
  ${TEASE.slice(0,3).map(([g,items])=>grpBlock(g,items.slice(0,3))).join('')}
  <button class="btn ghost sm" data-go="guide">See everything that’s inside</button></div>
@@ -1001,7 +1001,7 @@ V.jobs=()=>{const L=JOBS.jobs||[];
   +`<button class="lock" data-lock style="margin-top:4px"><span class="ln">See the latest remote roles inside the kit</span><span class="pad">${ic('lock')}</span></button>
   ${buyBand('Every remote job, every week','The full list with apply links, updated as new roles come in \u2014 plus the rest of the kit.')}`
   :'<div class="card"><p>Loading jobs… if this stays here, check your connection.</p></div>'}
- <p class="note" style="margin:14px 2px 0">Roles are posted by the companies themselves. Always apply on their own page, and never pay anyone to apply.</p></div>
+ <a class="offer" href="/living-budget.html"><span class="t"><b>Could you afford to live in Thailand?</b><small>Plan your monthly budget in pounds or baht</small></span><span class="go" aria-hidden="true">›</span></a><p class="note" style="margin:14px 2px 0">Roles are posted by the companies themselves. Always apply on their own page, and never pay anyone to apply.</p></div>
  ${foot()}`};
 
 function assessmentSection(){
