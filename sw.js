@@ -1,7 +1,7 @@
 /* Hack Thai service worker
    - pictures: served instantly from the phone, refreshed quietly in the background
    - page + jobs: always fetched fresh, with the last copy kept for when signal drops */
-const PAGES = 'ht-pages-v2';
+const PAGES = 'ht-pages-v3';
 const IMAGES = 'ht-img-v1';
 
 const appShell = '/?app=free-funnel-v2';
@@ -21,6 +21,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const upgrading = await caches.has('ht-pages-v1');
   if (upgrading) await caches.delete('ht-pages-v1');
+  await caches.delete('ht-pages-v2');
   await self.clients.claim();
   if (upgrading) {
     const windows = await self.clients.matchAll({ type: 'window' });
