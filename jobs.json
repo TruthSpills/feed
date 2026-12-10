@@ -1,9 +1,476 @@
 {
  "version": 1,
- "updated": "2026-12-02T22:42:31+07:00",
- "latestBatch": "2026-12-02",
- "count": 47,
+ "updated": "2026-12-10T18:00:00+07:00",
+ "latestBatch": "2026-12-10",
+ "count": 72,
  "jobs": [
+  {
+   "id": "b0b502ee9a",
+   "added": "2026-12-10",
+   "title": "Marketing Copywriter",
+   "company": "SafetyWing",
+   "category": "Insurance / Travel",
+   "level": "Junior–Senior (open level)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.remoterocketship.com/publicjobs/company/safety-wing/jobs/marketing-copywriter-worldwide-remote/",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "e11eab3e92",
+   "added": "2026-12-10",
+   "title": "Partnerships Inbound Specialist (part-time)",
+   "company": "SafetyWing",
+   "category": "Insurance / Travel",
+   "level": "Junior–Mid",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.remoterocketship.com/publicjobs/company/safety-wing/jobs/partnerships-inbound-specialist-worldwide-remote/",
+   "tags": [
+    "sales"
+   ],
+   "levels": [
+    "entry",
+    "mid"
+   ]
+  },
+  {
+   "id": "c69bd8436b",
+   "added": "2026-12-10",
+   "title": "Account Manager, Sales",
+   "company": "Trialfacts",
+   "category": "Clinical Trial Recruitment / Biotech",
+   "level": "Junior–Mid",
+   "salary": "Base + commission (Remote Rocketship estimate 75K–167K)",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.remoterocketship.com/publicjobs/company/trialfacts/jobs/account-manager-sales-worldwide-remote/",
+   "tags": [
+    "sales"
+   ],
+   "levels": [
+    "entry",
+    "mid"
+   ]
+  },
+  {
+   "id": "b664a6e74b",
+   "added": "2026-12-10",
+   "title": "PHP Developer",
+   "company": "Peratera",
+   "category": "Fintech / Payments",
+   "level": "Mid (5+ years PHP)",
+   "salary": "Not listed (Remote Rocketship estimate 78K–95K)",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.remoterocketship.com/publicjobs/company/peratera-uk/jobs/php-developer-worldwide-remote/",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "301e2b8302",
+   "added": "2026-12-10",
+   "title": "Project Manager, AI",
+   "company": "W9R",
+   "category": "AI / Insurance Startup",
+   "level": "Mid",
+   "salary": "Not listed (Remote Rocketship estimate 4K–7.5K/month)",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.remoterocketship.com/publicjobs/company/w9r-eu/jobs/project-manager-ai-worldwide-remote/",
+   "tags": [
+    "data"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "0de5655034",
+   "added": "2026-12-09",
+   "title": "Head of AI Native Operations",
+   "company": "Supabase",
+   "category": "AI / Software",
+   "level": "Senior / Lead",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/159382-head-of-ai-native-operations",
+   "tags": [
+    "data"
+   ],
+   "levels": [
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "4bd9a9d8f0",
+   "added": "2026-12-09",
+   "title": "Platform Engineer, Edge & Networking",
+   "company": "Supabase",
+   "category": "Cloud Infrastructure",
+   "level": "Senior (5+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/159366-platform-engineer-edge-networking",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "45081cb25c",
+   "added": "2026-12-09",
+   "title": "AWS Partner Marketing Manager",
+   "company": "Supabase",
+   "category": "Marketing / Software",
+   "level": "Mid–Senior (3–5+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/159377-aws-partner-marketing-manager",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "77e4f2db04",
+   "added": "2026-12-09",
+   "title": "Senior Developer Relations, Twitter Brand Rep",
+   "company": "Supabase",
+   "category": "Developer Relations / Marketing",
+   "level": "Senior",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/159353-senior-developer-relations-twitter-brand-rep",
+   "tags": [
+    "dev",
+    "marketing"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "0c0ba98b8a",
+   "added": "2026-12-09",
+   "title": "Lead Product Management",
+   "company": "Carrot",
+   "category": "Digital Health / Fertility",
+   "level": "Lead (5+ years)",
+   "salary": "168,000–198,000 / yr",
+   "note": null,
+   "location": "Remote · confirm hiring location",
+   "url": "https://jobicy.com/jobs/154674-lead-product-management",
+   "tags": [
+    "product"
+   ],
+   "levels": [
+    "lead"
+   ]
+  },
+  {
+   "id": "9d9db10159",
+   "added": "2026-12-08",
+   "title": "Account Executive",
+   "company": "Rwazi",
+   "category": "AI / B2B SaaS",
+   "level": "Mid–Senior",
+   "salary": "Not listed (Remote Rocketship estimate 63K–142K)",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobs.ashbyhq.com/rwazi/d206ff08-b742-409c-b089-33f0205d974a",
+   "tags": [
+    "sales"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "1821854baa",
+   "added": "2026-12-08",
+   "title": "Head of Supply and Delivery",
+   "company": "Rwazi",
+   "category": "AI / B2B SaaS",
+   "level": "Senior / Lead (8+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobs.ashbyhq.com/rwazi/2309fb2a-5ef6-4808-9f36-a920171433bc",
+   "tags": [
+    "operations"
+   ],
+   "levels": [
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "838ecae03f",
+   "added": "2026-12-08",
+   "title": "Blockchain & DeFi Partnerships Manager (RWAs)",
+   "company": "Tether",
+   "category": "Crypto / Fintech",
+   "level": "Senior (5+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://tether.recruitee.com/o/blockchain-defi-partnerships-manager-rwas-100-remote",
+   "tags": [
+    "crypto"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "664e8b72ad",
+   "added": "2026-12-08",
+   "title": "OrioleDB Deployment Engineer",
+   "company": "Supabase",
+   "category": "Software / Postgres Infrastructure",
+   "level": "Mid–Senior (3+ years Postgres)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/159380-orioledb-deployment-engineer",
+   "tags": [
+    "dev",
+    "data"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "176367c322",
+   "added": "2026-12-08",
+   "title": "SDK Engineer, Python",
+   "company": "Supabase",
+   "category": "Software / Developer Tools",
+   "level": "Mid–Senior",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/159374-sdk-engineer-python",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "ddd75f7cb1",
+   "added": "2026-12-08",
+   "title": "FinOps Engineer",
+   "company": "Supabase",
+   "category": "Cloud Infrastructure / Finance",
+   "level": "Mid–Senior",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/159370-finops-engineer",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "b134e32ce4",
+   "added": "2026-12-08",
+   "title": "Senior Product Designer, Design Systems",
+   "company": "DuckDuckGo",
+   "category": "Design / Internet Privacy",
+   "level": "Senior (7+ years)",
+   "salary": "$178,500 / yr + stock options",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/154773-senior-product-designer-design-systems",
+   "tags": [
+    "design"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "6db96c19c2",
+   "added": "2026-12-07",
+   "title": "Engineering Manager",
+   "company": "Supabase",
+   "category": "Developer Tools / Database",
+   "level": "Senior (5+ years engineering, 3+ years managing)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/154552-engineering-manager-9",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "af45e0ca93",
+   "added": "2026-12-07",
+   "title": "Engineering Manager, Data API",
+   "company": "Supabase",
+   "category": "Developer Tools / Database",
+   "level": "Senior (5+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/engineering-manager-data-api-supabase-9208",
+   "tags": [
+    "dev",
+    "data"
+   ],
+   "levels": [
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "db775aa94d",
+   "added": "2026-12-07",
+   "title": "Legal Operations Specialist",
+   "company": "Supabase",
+   "category": "Developer Tools / Legal Ops",
+   "level": "Mid (4+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/legal-operations-specialist-supabase-4433",
+   "tags": [
+    "operations"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "940c97b96b",
+   "added": "2026-12-07",
+   "title": "Strategy & Operations Intern, SafetyWing Startups",
+   "company": "SafetyWing",
+   "category": "Insurance / Fintech",
+   "level": "Internship (3 months, full-time, starts early 2027)",
+   "salary": "Paid, amount not listed",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/strategy-operations-intern-safetywing-startups-safetywing-3367",
+   "tags": [
+    "operations"
+   ],
+   "levels": [
+    "entry"
+   ]
+  },
+  {
+   "id": "5bb821496c",
+   "added": "2026-12-07",
+   "title": "Product Marketing Manager, MongoDB",
+   "company": "Percona",
+   "category": "Open Source Databases",
+   "level": "Senior (5+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/product-marketing-manager-mongodb-remote-percona-3506",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "4cc2b06a10",
+   "added": "2026-12-07",
+   "title": "Product Marketing Manager, MySQL",
+   "company": "Percona",
+   "category": "Open Source Databases",
+   "level": "Mid–Senior (several years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://www.realworkfromanywhere.com/jobs/product-marketing-manager-mysql-percona-1096",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "ce2a539ce7",
+   "added": "2026-12-07",
+   "title": "IT Support Specialist",
+   "company": "Carrot",
+   "category": "Digital Health / Fertility Care",
+   "level": "Mid (3+ years)",
+   "salary": "75K–85K base",
+   "note": null,
+   "location": "Remote · confirm hiring location",
+   "url": "https://weworkremotely.com/remote-jobs/carrot-it-support-specialist",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "41aeb6e29b",
+   "added": "2026-12-07",
+   "title": "RPG/AS400 & JD Edwards EnterpriseOne Developer",
+   "company": "Softgic",
+   "category": "Software Development / ERP",
+   "level": "Mid (3+ years)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/150052-1775-rpg-as400-jd-edwards-enterpriseone-developer",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
   {
    "id": "e938c86ba9",
    "added": "2026-12-02",
