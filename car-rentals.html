@@ -60,7 +60,7 @@ function rentalEstimate(car,start,end){
 V.rentals = () => `<section class="rental"><header class="ride-hero"><div class="ride-intro"><small>HACK THAI × RETREAT RENTALS PHUKET</small><h1>Select your <em>ride.</em></h1><p>Meet us at Phuket Airport or arrange a transfer straight to your car.</p></div><div class="ride-scene"><img src="${rentalImage('everest')}" alt="Black Ford Everest on the Phuket rental poster"></div></header>
 <div class="fleet">${fleet.map(car=>`<article data-choice="${car.id}" class="${car.id===fleet[0].id?'ride-selected':''}">${car.image?`<div class="rent-art"><img alt="${car.name}" loading="lazy" src="${rentalImage(car.image)}"></div>`:`<div class="rent-model"><b>RAPTOR</b><span>${car.type}</span></div>`}<div class="rent-caption"><h2>${car.name}</h2><small>${car.type}</small><p>${rentalMoney(car.daily)} / day<br>${rentalMoney(car.monthly)} / month</p><button type="button" data-rental="${car.id}" aria-pressed="${car.id===fleet[0].id}">${car.id===fleet[0].id?'Selected ✓':'Choose this car ↘'}</button></div></article>`).join('')}</div>
 <form class="rent-form"><h2>Check your dates</h2><p>Book through Hack Thai for a discount, one-to-one support and premium insurance. We’ll confirm the discount, cover and excess before you book.</p><label>Your car<select id="rent-car">${fleet.map(car=>`<option value="${car.id}">${car.name} · ${car.type}</option>`).join('')}</select></label><p id="rent-blocks" aria-live="polite" hidden></p><div class="rent-dates"><label>Pick-up · Phuket time<input id="rent-start" required type="datetime-local" min="${rentalClock()}"></label><label>Return · Phuket time<input id="rent-end" required type="datetime-local"></label></div><label>Collection<select id="rent-pick"><option>Discuss collection on WhatsApp</option><option>Meet me at Phuket Airport</option><option>Arrange a transfer to my car</option></select></label>
-<p role="status" id="rent-estimate">Choose your dates and times for an estimate.</p><small>Estimates round up to 24-hour days and use the monthly rate as a cap for each 30-day period. Your booking discount and final price are confirmed on WhatsApp.</small>
+<p role="status" id="calendar-status"></p><p role="status" id="rent-estimate">Choose your dates and times for an estimate.</p><small>Estimates round up to 24-hour days and use the monthly rate as a cap for each 30-day period. Your booking discount and final price are confirmed on WhatsApp.</small>
 <button type="submit">Message for pricing and confirm your dates ↗</button><span>Truth’s WhatsApp · +44 7903 845563</span></form></section>`;
 // Phuket wall time. Each end is exclusive at midnight after the final booked day.
 const rentalBlocks={
@@ -110,21 +110,58 @@ function refreshRental(){
   byId('rent-estimate').textContent=price;
   if(valid) return ['Hi Truth, I’d like to check availability for the '+car.name+' ('+car.type+').','Pick-up: '+start.value.replace('T',' ')+' Phuket time','Return: '+end.value.replace('T',' ')+' Phuket time',byId('rent-pick').value,price,'Please confirm my Hack Thai discount, final price and insurance details.'].join('\n');
 }
-for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.target.closest('.rent-form')) refreshRental()});
+for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.target.closest('.rent-form')) { refreshRental();queueAvailability() }});
 document.addEventListener('click',e=>{
   const button=e.target.closest('[data-rental]');
   if(!button) return;
   const field=document.getElementById('rent-car');
   field.value=button.dataset.rental;
   refreshRental();
-  field.focus();
+  queueAvailability();field.focus();
   field.closest('form').scrollIntoView({block:'start'});
 });
+const slot=()=>['car','start','end'].map(k=>document.getElementById('rent-'+k).value);
+const current=()=>JSON.stringify(slot());
+let revision=0,timer;
+function queueAvailability(){
+ const version=++revision;
+ clearTimeout(timer);
+ const notice=document.getElementById('calendar-status');
+ notice.textContent='';
+ const [car,start,end]=slot();
+ if(!start||!end||start>=end||start<=rentalClock()||document.getElementById('rent-estimate').hasAttribute('data-blocked'))return;
+ notice.textContent='Checking the Phuket calendar…';
+ timer=setTimeout(()=>checkDates(false,version),400);
+}
+async function checkDates(send,version){
+ const key=current(),[car,start,end]=slot();
+ const notice=document.getElementById('calendar-status'),form=document.getElementById('rent-start').form;
+ const message=refreshRental(),button=form.querySelector('button[type=submit]');
+ if(!message)return;
+ const local=document.getElementById('rent-estimate').hasAttribute('data-blocked');
+ let status=local?'unavailable':'unknown';
+ if(!local){
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8500);
+  if(send)button.disabled=true;
+  try{
+   const res=await fetch('https://www.truth-spills.com/_functions/hackThaiRental',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'availability',car,start,end}),signal:ctrl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+   if(res.ok)status=(await res.json()).status;
+  }catch{}finally{clearTimeout(timeout)}
+ }
+ if(version!==revision||key!==current())return;
+ button.disabled=false;
+ const busy=status==='unavailable';
+ notice.textContent=busy?'Unavailable for these dates. Try another car or ask for alternatives.':status==='open'?'No clash on the calendar. Confirm availability on WhatsApp. Dates are not held.':'Calendar temporarily unavailable. Please confirm dates on WhatsApp.';
+ if(busy)button.textContent='Ask about alternatives on WhatsApp ↗';
+ if(send){
+  const text=busy&&!local?['Hi Hack Thai, the '+fleet.find(c=>c.id===car).name+' is unavailable.',start.replace('T',' ')+' to '+end.replace('T',' ')+' Phuket time',document.getElementById('rent-pick').value,'Could you suggest another car or nearby dates?'].join('\n'):message;
+  location.assign(WA+'?text='+encodeURIComponent(text));
+ }
+}
 document.addEventListener('submit',e=>{
-  if(!e.target.matches('.rent-form')) return;
-  e.preventDefault();
-  const message=refreshRental();
-  if(message && e.target.reportValidity()) window.open(WA+'?text='+encodeURIComponent(message),'_blank','noopener');
+ if(!e.target.matches('.rent-form'))return;
+ e.preventDefault();
+ clearTimeout(timer);
+ if(e.target.reportValidity())checkDates(true,++revision);
 });
-
 document.querySelector("main").innerHTML=V.rentals();refreshRental()</script></html>
