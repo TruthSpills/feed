@@ -90,12 +90,19 @@ function refreshRental(){
   const quote=rentalEstimate(car,start.value,end.value);
   const clash=quote && ranges.find(([a,b])=>start.value<b+'T00:00' && end.value>a+'T00:00');
   const submit=start.form.querySelector('button[type=submit]');
-  submit.disabled=Boolean(clash);
-  submit.textContent=clash?'Change dates or choose another car':'Message for pricing and confirm your dates ↗';
+  submit.disabled=Boolean(clash && (!start.validity.valid || !end.validity.valid));
+  submit.textContent=clash?'Ask about alternatives on WhatsApp ↗':'Message for pricing and confirm your dates ↗';
   const estimate=byId('rent-estimate');
   estimate.toggleAttribute('data-blocked',Boolean(clash));
   if(clash){
-    estimate.textContent=car.name+' is booked out '+clash[2]+' 2027. Please change your dates or choose another car.';
+    estimate.textContent=car.name+' is booked out '+clash[2]+' 2027. Change dates, choose another car or ask us for alternatives. These dates cannot be booked.';
+    if(!submit.disabled) return [
+      'Hi Hack Thai, I saw that the '+car.name+' is unavailable for my dates.',
+      'Pick-up: '+start.value.replace('T',' ')+' Phuket time',
+      'Return: '+end.value.replace('T',' ')+' Phuket time',
+      byId('rent-pick').value,
+      'Could you suggest another car or nearby dates?'
+    ].join('\n');
     return;
   }
   const valid=quote && start.validity.valid && end.validity.valid;
