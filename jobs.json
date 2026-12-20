@@ -1,9 +1,419 @@
 {
  "version": 1,
- "updated": "2026-12-10T18:00:00+07:00",
- "latestBatch": "2026-12-10",
- "count": 72,
+ "updated": "2026-12-20T14:22:46+07:00",
+ "latestBatch": "2026-12-16",
+ "count": 93,
  "jobs": [
+  {
+   "id": "fe842f5d07",
+   "added": "2026-12-16",
+   "title": "Software Engineer, Turso",
+   "company": "Supabase",
+   "category": "Software / Databases",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/168883-software-engineer-turso",
+   "tags": [
+    "dev",
+    "data"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "21cc127283",
+   "added": "2026-12-16",
+   "title": "Product Manager, Administration & Governance",
+   "company": "Supabase",
+   "category": "Software / Developer Platform",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/168900-product-manager-administration-governance",
+   "tags": [
+    "product"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "b65fb0b228",
+   "added": "2026-12-16",
+   "title": "Head of New Media",
+   "company": "Supabase",
+   "category": "Software / Media & Marketing",
+   "level": "Senior / Lead",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/168872-head-of-new-media",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "b2c178c9db",
+   "added": "2026-12-16",
+   "title": "Software Engineer, AI Tooling Infrastructure",
+   "company": "Supabase",
+   "category": "Software / AI Infrastructure",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/168891-software-engineer-ai-tooling-infrastructure",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "c19dfc59ff",
+   "added": "2026-12-16",
+   "title": "Platform Engineer",
+   "company": "Kagi",
+   "category": "Search / Consumer Software",
+   "level": "Senior (5+ yrs)",
+   "salary": "90K–140K/yr",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://remoteok.com/remote-jobs/remote-platform-engineer-kagi-1138937",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "e80054584c",
+   "added": "2026-12-14",
+   "title": "Product Manager, Auth",
+   "company": "Supabase",
+   "category": "Software / Developer Platform",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/161691-product-manager-auth",
+   "tags": [
+    "product"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "7085192279",
+   "added": "2026-12-14",
+   "title": "FinOps Data Engineer",
+   "company": "Supabase",
+   "category": "Cloud Infrastructure / Data",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/161693-finops-data-engineer",
+   "tags": [
+    "dev",
+    "data"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "b3bf43a3ed",
+   "added": "2026-12-14",
+   "title": "Growth Manager, GEO / AEO",
+   "company": "Supabase",
+   "category": "Marketing / Software",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/168506-growth-manager-geo-aeo",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "d7df144007",
+   "added": "2026-12-14",
+   "title": "Head of Ecosystem",
+   "company": "Supabase",
+   "category": "Software / Partnerships",
+   "level": "Senior / Lead",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/161683-head-of-ecosystem",
+   "tags": [
+    "sales",
+    "operations"
+   ],
+   "levels": [
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "ce60909564",
+   "added": "2026-12-14",
+   "title": "Software Engineer",
+   "company": "Carrot",
+   "category": "Digital Health / Fertility",
+   "level": "Senior",
+   "salary": "98,000–120,000/yr (geo-tier adjusted)",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/168504-software-engineer-19",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "80fe4df442",
+   "added": "2026-12-14",
+   "title": "People Systems & Payroll Analyst",
+   "company": "Carrot",
+   "category": "Digital Health / HR Ops",
+   "level": "Mid",
+   "salary": "From ~$96,000/yr",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/168499-people-systems-payroll-analyst",
+   "tags": [
+    "operations",
+    "data"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "eb3a8c7e29",
+   "added": "2026-12-14",
+   "title": "IT Associate",
+   "company": "Softgic",
+   "category": "IT Services",
+   "level": "Mid",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/145745-it-associate",
+   "tags": [
+    "operations"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "177e57e9c8",
+   "added": "2026-12-14",
+   "title": "Linux Cryptography and Security Engineer",
+   "company": "Canonical",
+   "category": "Open Source / Security",
+   "level": "Open level",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://jobicy.com/jobs/161678-linux-cryptography-and-security-engineer",
+   "tags": [
+    "dev",
+    "security"
+   ],
+   "levels": [
+    "entry",
+    "mid",
+    "senior",
+    "lead"
+   ]
+  },
+  {
+   "id": "8990627cd3",
+   "added": "2026-12-14",
+   "title": "Paid Media Specialist",
+   "company": "Noventra Group Europe",
+   "category": "Marketing / E-commerce",
+   "level": "Mid",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://weworkremotely.com/remote-jobs/noventra-group-europe-paid-media-specialist",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "mid"
+   ]
+  },
+  {
+   "id": "bf861d1b1e",
+   "added": "2026-12-14",
+   "title": "AI Drama Video Editor",
+   "company": "Lunavia",
+   "category": "Media / Video",
+   "level": "Entry–Mid",
+   "salary": "2.5K–3K/mo base + % of ad spend",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://weworkremotely.com/remote-jobs/lunavia-ai-drama-video-editor-2-5k-3k-mo-base-of-ad-spend-uncapped",
+   "tags": [
+    "design",
+    "marketing"
+   ],
+   "levels": [
+    "entry",
+    "mid"
+   ]
+  },
+  {
+   "id": "1c04de952e",
+   "added": "2026-12-14",
+   "title": "Performance Marketing Manager",
+   "company": "Jobble",
+   "category": "Marketing / HR Tech",
+   "level": "Mid–Senior",
+   "salary": "100K–120K/yr",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/jobble/jobs/performance-marketing-manager",
+   "tags": [
+    "marketing"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "8f575b80a6",
+   "added": "2026-12-14",
+   "title": "Senior Front-End Engineer",
+   "company": "Clera",
+   "category": "Software / Recruitment Tech",
+   "level": "Senior",
+   "salary": "$100K/yr",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/clera/jobs/senior-front-end-engineer",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "a004f65459",
+   "added": "2026-12-14",
+   "title": "Core Systems Software Engineer",
+   "company": "Clera",
+   "category": "Software / Recruitment Tech",
+   "level": "Mid–Senior",
+   "salary": "100K–250K/yr",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/clera/jobs/core-systems-engineer",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "mid",
+    "senior"
+   ]
+  },
+  {
+   "id": "a13eb98fcb",
+   "added": "2026-12-14",
+   "title": "Engineering Manager",
+   "company": "Magnify",
+   "category": "Software",
+   "level": "Lead",
+   "salary": "200K–300K/yr",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/magnify/jobs/engineering-manager",
+   "tags": [
+    "dev"
+   ],
+   "levels": [
+    "lead"
+   ]
+  },
+  {
+   "id": "75deb7ca05",
+   "added": "2026-12-14",
+   "title": "Associate Director, Global Information & Innovation",
+   "company": "Meliore Foundation",
+   "category": "Nonprofit / Climate Philanthropy",
+   "level": "Senior (temporary contract)",
+   "salary": null,
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://himalayas.app/companies/meliore-foundation/jobs/associate-director-global-information-innovation",
+   "tags": [
+    "operations"
+   ],
+   "levels": [
+    "senior"
+   ]
+  },
+  {
+   "id": "ee589e0c28",
+   "added": "2026-12-14",
+   "title": "Director, Customer Services",
+   "company": "Elation Health",
+   "category": "Health Tech",
+   "level": "Director",
+   "salary": "85K–165K/yr",
+   "note": null,
+   "location": "Worldwide",
+   "url": "https://remoteok.com/remote-jobs/remote-director-customer-services-elation-health-1138858",
+   "tags": [
+    "operations"
+   ],
+   "levels": [
+    "lead"
+   ]
+  },
   {
    "id": "b0b502ee9a",
    "added": "2026-12-10",
