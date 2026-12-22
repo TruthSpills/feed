@@ -1,0 +1,61 @@
+name: Free job update dates
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/job-dates.yml']
+
+permissions:
+  contents: write
+concurrency: free-job-dates
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - id: cadence
+        name: Every fourth Phuket day from 23 December 2026
+        shell: python
+        run: |
+          from datetime import date, datetime, timezone, timedelta
+          import os
+          today = datetime.now(timezone(timedelta(hours=7))).date()
+          due = (today - date(2026, 12, 23)).days % 4 == 0
+          if due or os.environ["GITHUB_EVENT_NAME"] != "schedule":
+              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                  print("refresh=yes", file=output)
+      - uses: actions/checkout@v4
+        if: steps.cadence.outputs.refresh == 'yes'
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /jobs.json
+            /job-updates.json
+      - name: Extract only the three latest distinct published dates
+        if: steps.cadence.outputs.refresh == 'yes'
+        shell: python
+        run: |
+          import json
+          from datetime import date, datetime, timezone, timedelta
+          from pathlib import Path
+          today = datetime.now(timezone(timedelta(hours=7))).date()
+          jobs = json.loads(Path("jobs.json").read_text())["jobs"]
+          batches = {date.fromisoformat(job["added"]) for job in jobs}
+          dates = sorted((d.isoformat() for d in batches if d <= today), reverse=True)[:3]
+          if not dates:
+              raise ValueError("No published dates. Keeping the previous preview.")
+          print("Preview dates", dates)
+          Path("job-updates.json").write_text(json.dumps({"dates": dates}) + "\n")
+      - name: Publish only changed dates
+        if: steps.cadence.outputs.refresh == 'yes'
+        run: |
+          git add -- job-updates.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh free job dates' -- job-updates.json
+          git push origin HEAD:main
