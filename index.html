@@ -1089,6 +1089,15 @@ function routeFromHash(){
  return Object.prototype.hasOwnProperty.call(V,route)?route:'home';
 }
 view=routeFromHash();
+// This Instagram boost has a fixed #jobs link. Open Home only on entry,
+// leaving campaign tags and later in-app navigation (including reloads) intact.
+if (view === 'jobs' && !history.state?.v &&
+    creatorQuery.get('utm_source') === 'instagram' &&
+    creatorQuery.get('utm_medium') === 'paid_social' &&
+    creatorQuery.get('utm_campaign') === 'hackthai_remote_jobs_uk' &&
+    creatorQuery.get('utm_content') === 'jobs_reel_18081291152472323') {
+  view = 'home';
+}
 if (new URLSearchParams(location.search).get("creatorUpgrade") === "1" && /^day-(janelle|jayded)$/.test(view)) location.replace(ACCESS+"?buy=book&ref="+encodeURIComponent(view==="day-jayded"?"JAYDED":sharedDays.janelle.ref));
 try{history.replaceState({...history.state,v:view},'','#'+view)}catch(e){}
 addEventListener('popstate',e=>{
