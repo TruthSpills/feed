@@ -3,4 +3,4 @@
  if(navigator.share){try{await navigator.share({title:document.title,url});return}catch(error){if(error.name==="AbortError")return}}
  const status=document.getElementById("share-result");
  try{await navigator.clipboard.writeText(url);status.textContent="Card link copied."}catch{const input=document.createElement("input");input.readOnly=true;input.value=url;input.setAttribute("aria-label","Card link to copy");status.replaceChildren(input);input.select()}
- });</script></main></html>
+ });</script></main><script data-ht-nav="day" crossorigin="anonymous" integrity="sha384-ev87d0I0cT7rVZ7uW7BHV71vm2OL6GAcj+CcIht7boSthbRvMNsiA9RrQAGC3m9u" src="https://hackthai.com/ht-navigation-6a74cbabed.js"></script></html>
