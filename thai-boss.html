@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Thai Boss • Hack Thai Phuket</title>
+<style>
+*{box-sizing:border-box}html{background:#130919;color-scheme:dark;--paper:#fff3dd;--gold:#ffcb76;--pink:#fa6999;--base:#170c1b;--muted:#cbbdcb;--grad:linear-gradient(110deg,#ffcd7a,#ff8e82 70%,#ff81ab)}
+body{margin:0;background:radial-gradient(ellipse at 45% 28%,#552348,transparent 68%),#100817;min-height:100svh;display:grid;place-items:center;color:var(--paper);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{color:inherit;font:inherit}button{cursor:pointer;padding:0;border:none;background:none;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.985)}button:focus-visible{outline:3px solid var(--gold)}button:hover{filter:brightness(1.12)}h1,h2,p{margin:0}svg{width:23px;height:23px;flex:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;fill:none;vertical-align:middle}
+#app{width:min(100vw,410px);background:var(--base);min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;container-type:inline-size}
+@media(min-width:541px){body{padding:26px}#app{border-radius:36px;overflow:clip;min-height:858px;box-shadow:0 0 0 1px #e7bfcd45,0 0 0 8px #140e19,0 0 0 10px #c3a2af45,0 28px 68px #060008aa}}
+.hero{height:106cqw;position:relative;overflow:hidden;flex:none}
+.art{width:100%;aspect-ratio:9/16;position:absolute;left:0;top:-35cqw}
+.art img{width:100%;display:block}
+.s1 .art{top:-42cqw}.s2 .art{top:-31cqw}.s3 .hero{height:101cqw}.s3 .art{top:-45cqw}.s4 .art{top:-38cqw}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#15051ae0 0%,#15051a50 12%,transparent 27%,transparent 53%,#160a1822 62%,#170c1be0 90%,#170c1b 100%);pointer-events:none}
+.top{position:absolute;inset:16px 19px auto;z-index:2;display:flex;align-items:flex-start;justify-content:space-between}
+.logo{width:54px;filter:drop-shadow(0 2px 4px #18082490)}
+.top button,.top .pill{margin-top:4px;background:#1d0b21a8;backdrop-filter:blur(9px);border:1px solid #ffffff43;border-radius:50px;display:flex;align-items:center;gap:6px;padding:8px 12px;color:white;font-size:12px;font-weight:650}.top button svg,.pill svg{width:16px;height:16px;color:var(--gold)}
+.title{bottom:2.5cqw;position:absolute;left:5.3%;z-index:1;right:3%}
+.label{font-size:11px;color:#32142e;font-weight:900;text-transform:uppercase;letter-spacing:1.3px;background:var(--gold);padding:5px 10px 4px;transform:skew(-10deg) rotate(-2deg);width:fit-content;border-radius:4px;box-shadow:3px 3px 0 #d23771;margin-bottom:11px}
+h1{font-family:Impact,"Arial Black","Helvetica Neue",sans-serif;font-weight:900;letter-spacing:-.022em;word-spacing:.045em;font-size:13.7cqw;line-height:1.02;transform:skew(-8deg);text-shadow:0 3px #5f2044,0 5px 15px #170c1b66}
+h1 span{color:var(--gold)}.s4 h1{font-size:12cqw}
+.sign{position:absolute;top:53.55%;left:44.1%;width:42.9%;height:8%;display:grid;align-content:center;justify-items:center;color:#36162c;font-size:5.7cqw;font-weight:850;line-height:1.1;text-shadow:0 1px #ffe689}.sign small{font-size:3.3cqw;font-weight:700}
+main{padding:9px 5.3% 19px;flex:1}h2{font-size:clamp(19px,5.6cqw,25px);line-height:1.19;letter-spacing:-.55px;font-weight:780}p{color:var(--muted);font-size:15px;line-height:1.45;margin-top:6px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.count{font-size:13px;font-weight:700;color:var(--gold)}.steps{display:flex;gap:5px;margin:13px 0 15px}.steps i{flex:1;background:#462944;height:4px;border-radius:9px}.steps i.done{background:var(--grad)}
+.mission,.answer,.reply{display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,#321d37,#28152c);border:1px solid #ffffff14;border-radius:16px;width:100%;padding:12px;margin-top:9px}
+.mission>span:nth-child(2){flex:1}.mission b{display:block;font-size:16px;letter-spacing:-.25px}.mission small{font-size:13px;color:var(--muted);display:block;margin-top:2px}
+.tile{display:grid;place-items:center;border-radius:13px;width:42px;height:42px;flex:none;background:#68324e;color:#ff9ab0}.c2{color:#ffcb81;background:#60383b}.c3{color:#d5acff;background:#493064}.mission>svg{color:#c7a8c6;width:18px}.mission.complete>svg{color:#71ebba}
+nav{background:#211024;border-top:1px solid #ffffff14;display:flex;padding:11px 5px max(13px,env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:3}
+nav button{display:flex;gap:5px;align-items:center;justify-content:center;flex-direction:column;flex:1;color:#b297b4;font-weight:600;font-size:11px;min-height:45px}
+nav .active{color:var(--gold)}.active svg{filter:drop-shadow(0 0 7px #ff9e5080);stroke-width:2.2}
+.choices{background:#311b35;padding:4px;border-radius:14px;display:flex;gap:4px;margin:15px 0 12px}
+.choices button{font-weight:700;border-radius:11px;text-align:center;flex:1;padding:10px 3px;color:#ccb3ce;font-size:14px}
+.choices .on{background:#59334e;color:var(--paper);box-shadow:inset 0 0 0 1px #f3aa947d}
+.primary,.secondary{display:flex;align-items:center;justify-content:center;width:100%;border-radius:15px;min-height:53px;gap:10px;font-weight:750;letter-spacing:-.15px;font-size:16px}
+.primary{background:var(--grad);color:#29112b}.secondary{border:1px solid #765070;margin-top:11px}.primary svg,.secondary svg{width:21px}
+.wave{display:flex;align-items:center;gap:3px;height:27px;margin-left:6px}.wave i{background:#512340;border-radius:6px;width:3px}.playing i{animation:bop .45s infinite alternate}@keyframes bop{to{transform:scaleY(.25)}}
+.thai{font-size:30px;color:var(--gold);font-weight:bold}.say{font-size:16px;color:#e1c8db}.say b{color:#fff1d9}.s1 h2{font-size:24px}
+.answer{font-weight:650;font-size:15px;min-height:60px}.answer span{border-radius:50%;border:1px solid #956189;color:#ffd596;display:grid;place-items:center;min-width:30px;height:30px;font-size:13px}
+.question{margin-bottom:19px;font-size:clamp(21px,6.3cqw,27px)}.tip{font-size:14px;color:#e5c0d8;display:flex;gap:7px;justify-content:center;align-items:center;margin:17px auto 0;min-height:40px}.tip svg{width:18px;color:var(--gold)}
+.note{font-size:15px;color:#f5dbea;background:#341d37;padding:15px;border-radius:15px;margin:14px 0;line-height:1.45}.note strong{display:block;color:var(--gold);margin-bottom:5px}
+.s3 .choices{margin:0 0 13px}.s3 main{padding-bottom:12px}
+.s3 h2{font-size:5.35cqw}
+.s3 main p{font-size:14px;margin:5px 0 14px}
+.s3 .mission{padding:10px 13px;margin-top:9px}
+.s3 .mission small{color:#d8c6d8;font-size:14px;line-height:1.35}
+.s3 a.mission{text-decoration:none;color:inherit;justify-content:space-between;gap:8px}
+.s3 a.mission:hover,.s3 a.mission:focus-visible{border-color:var(--gold)}
+.s3 a.mission svg{color:var(--gold)}
+.s3 main .fine{margin:13px 0 0;font-size:13px;line-height:1.42}
+.s0 .guide{border-top:1px solid #ffffff20;margin-top:14px;padding-top:4px}
+dialog{background:#241328;color:var(--paper);border:1px solid #805376;border-radius:24px;padding:24px;width:min(90vw,358px);text-align:center}dialog::backdrop{background:#100616bf;backdrop-filter:blur(6px)}dialog .primary{margin-top:19px}dialog .thai{font-size:clamp(32px,11vw,54px)}.mini{font-weight:bold;font-size:12px;letter-spacing:1.7px;color:var(--gold);margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.stamp{position:absolute;z-index:2;right:5%;bottom:21%;width:23cqw;height:23cqw;transform:rotate(13deg);filter:drop-shadow(0 4px 5px #170c1b99);stroke:none;font-weight:900;font-size:11px;letter-spacing:1.5px;fill:#341531}
+
+@media(min-width:541px){body{padding:0}#app{min-height:100svh;border-radius:0;box-shadow:none}}#app{min-height:100dvh}nav{padding-bottom:max(12px,env(safe-area-inset-bottom))}main{padding-bottom:20px}button.tip{min-height:44px}.s3 a.mission{min-height:64px}#app .hero{flex-shrink:0}
+</style></head>
+<body><div id="app"></div><dialog id="show"></dialog>
+<script>
+const assets={"images":["/tb-arrival.webp","/thai-boss-market.webp","/tb-safety.webp","/tb-work.webp","/tb-postcard.webp"],"logo":"/img/logo.webp","audio":["/thai/too-expensive-krub.mp3","/thai/too-expensive-ka.mp3"]}
+const paths=[
+'<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>',
+'<path d="M20.5 12a8 8 0 0 1-8 8H10l-6 2 1.2-5A8.8 8.8 0 1 1 20.5 12Z"/><path d="M8 11v2m4-5v8m4-6v4"/>',
+'<path d="M12 2 3.5 5.5v6c0 5 4 8 8.5 10.5 4.5-2.5 8.5-5.5 8.5-10.5v-6Z"/><path d="m8.5 12 2.5 2 4.5-5"/>',
+'<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 12q10 4 20 0m-10 1v3"/>',
+'<circle cx="12" cy="9" r="7"/><path d="m8 15-2 7 6-3 6 3-2-7M12 6v6M9 9h6"/>',
+'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+'<path d="m9 5 7 7-7 7"/>','<path d="m4 13 5 5L20 6"/>','<path d="M3 9v6h4l6 5V4L7 9zM16 8q4 4 0 8M19 5q6 7 0 14"/>',
+'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+'<path d="M3 12h18m-7-7 7 7-7 7"/>',
+'<path d="m9 5 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM18 2v6m-3-3h6"/>',
+'<path d="M19 12H5m7-7-7 7 7 7"/>']
+paths.push('<rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-4v12l-6-4z"/>','<path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4M13 21h8"/>','<path d="M5 19 19 5M6 5h13v13"/>')
+function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[i]+'</svg>'}
+const root=document.querySelector('#app'),popup=document.querySelector('#show')
+let page=location.hash==="#jobs"?3:location.hash==="#speak"?1:location.hash==="#safety"?2:0,voice=0,result=0,sound=null,done=[false,false]
+const labels=['Your island guide','01 / Speak Thai','02 / Safety Watch','Work from Phuket','Phuket passport']
+const titles=['I’m <span>Thai Boss.</span>','Market <span>talk.</span>','Spot the <span>scam.</span>','Remote <span>jobs.</span>','Mum, I <span>made it.</span>']
+const names=['Home','Speak','Safety','Jobs','Badge']
+const missions=[['Speak Thai','Haggle for a mango'],['Safety Watch','Spot the jet ski red flag'],['Remote jobs','Job examples and visa options']]
+const th=()=>voice?'แพงไปค่ะ':'แพงไปครับ',reading=()=>voice?'phaeng pai kha':'phaeng pai krub'
+const count=()=>done.filter(Boolean).length
+function steps(){return '<div class="steps">'+done.map(x=>'<i class="'+(x?'done':'')+'"></i>').join('')+'</div>'}
+function next(){const target=done.indexOf(false)+1||4;return '<button class="primary" onclick="go('+target+')">'+(target===4?'See my badge':'Next mission')+icon(10)+'</button>'}
+function body(){
+if(page===0)return '<div class="row between"><h2>First day in Phuket?</h2><span class="count">'+count()+' / 2 done</span></div><p>'+(count()===2?'You’ve earned your first island badge.':'Two quick missions to earn your badge.')+'</p>'+steps()+(count()===2?next():'')+missions.map(([a,b],i)=>(i===2?'<div class="guide"></div>':'')+'<button class="mission '+(done[i]?'complete':'')+'" onclick="go('+(i+1)+')"><span class="tile c'+(i+1)+'">'+icon(i+1)+'</span><span><b>'+a+'</b><small>'+b+'</small></span>'+icon(done[i]?7:6)+'</button>').join('')
+if(page===1)return '<h2>“It’s too expensive.”</h2><p class="say">Say <b>'+reading()+'</b></p><div class="choices">'+['Krub · ครับ','Kha · ค่ะ'].map((s,i)=>'<button aria-pressed="'+(i===voice)+'" class="'+(i===voice?'on':'')+'" onclick="voice='+i+';render()">'+s+'</button>').join('')+'</div><button class="primary" onclick="play(this)">'+icon(8)+'Hear it in Thai <span class="wave">'+[7,14,23,15,9,17,24,12,6].map((h,i)=>'<i style="height:'+h+'px;animation-delay:-'+i*.07+'s"></i>').join('')+'</span></button><button class="secondary" onclick="seller()">'+icon(9)+'Show the seller</button><div id="continue">'+(done[0]?continueBtn():'')+'</div>'
+if(page===2)return result===1?'<h2>Keep your passport.</h2><div class="note"><strong>Nice one. You spotted it.</strong>Ask for another option. If they insist, walk away. Before you ride, film any existing marks with the operator there.</div>'+next()+'<button class="tip" onclick="result=0;render()">Try again</button>':'<h2 class="question">They want to keep your passport for a jet ski. What’s your move?</h2><button class="answer" onclick="result=-1;render()"><span>A</span>Leave it just for the hour</button><button class="answer" onclick="done[1]=true;result=1;render()"><span>B</span>Keep it and ask for another option</button>'+(result===-1?'<div class="note">I’d keep hold of it. What else could you ask for?</div>':'<button class="tip" onclick="hint()">'+icon(11)+'Get a hint from Thai Boss</button>')
+if(page===3)return jobPanel()
+return '<div class="row between"><h2>'+(count()===2?'Island Rookie unlocked!':'Earn your first badge')+'</h2><span class="count">'+count()+' / 2 done</span></div>'+steps()+(count()===2?'<div class="note"><strong>Thai Boss says</strong>You’ve haggled for a mango and kept your passport. Now text Mum.</div><button class="primary" onclick="recap()">See my postcard '+icon(10)+'</button><button class="tip" onclick="done.fill(false);result=0;go(0)">Play again</button>':'<p>Finish both missions to unlock your Phuket postcard. I’ve got the photo sorted.</p><br>'+next())
+}
+let visa=false
+function jobPanel(){
+ const tabs='<div class="choices" aria-label="Work from Phuket">'+['Remote jobs','Visa options'].map((label,i)=>'<button class="'+(i===Number(visa)?'on':'')+'" aria-pressed="'+(i===Number(visa))+'" onclick="switchGuide('+i+')">'+label+'</button>').join('')+'</div>'
+ const roles='<h2>From the Hack Thai job board</h2><p>Two examples from the Arrival Kit.</p>'+
+ '<article class="mission"><span class="tile">'+icon(14)+'</span><span><b>Marketing Copywriter</b><small>SafetyWing · Travel insurance</small></span></article>'+
+ '<article class="mission"><span class="tile c3">'+icon(13)+'</span><span><b>Video Editor</b><small>Winona · Telehealth</small></span></article>'+
+ '<p class="fine">Check that the role is still open and the employer allows you to work from Thailand.</p>'
+ const routes='<h2>Working remotely from Thailand?</h2><p>Tap a visa to check the official requirements.</p>'+
+ '<a class="mission" href="https://thaievisa.go.th/visa/dtv-visa" target="_blank" rel="noopener noreferrer"><span><b>Destination Thailand Visa</b><small>DTV Workcation · Remote workers and freelancers with clients abroad.</small></span>'+icon(15)+'</a>'+
+ '<a class="mission" href="https://ltr.boi.go.th/" target="_blank" rel="noopener noreferrer"><span><b>Long-Term Resident Visa</b><small>LTR · Eligible remote employees of established overseas companies.</small></span>'+icon(15)+'</a>'+
+ '<p class="fine">Thai employer? Check work visa and permit rules with your Thai embassy.</p>'
+ return tabs+(visa?routes:roles)
+}
+function switchGuide(i){
+ visa=Boolean(i)
+ const main=root.querySelector('main')
+ main.innerHTML=jobPanel()
+ root.querySelector('h1').innerHTML=guideTitle()
+ main.querySelector('.on').focus({preventScroll:true})
+}
+function guideTitle(){return visa?'Visa <span>options.</span>':titles[3]}
+function stamp(){return '<svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Island Rookie badge"><defs><path id="upper" d="M16 54a34 34 0 1 1 68 0"/><path id="lower" d="M11 48a39 39 0 0 0 78 0"/></defs><circle cx="50" cy="50" r="48" fill="#ffd388" stroke="#773657" stroke-width="2"/><circle cx="50" cy="50" r="44" stroke="#522243" stroke-width="1.5" fill="none"/><circle cx="50" cy="50" r="27" fill="#381836"/><text><textPath href="#upper" startOffset="50%" text-anchor="middle">ISLAND</textPath></text><text><textPath href="#lower" startOffset="50%" text-anchor="middle">ROOKIE</textPath></text><path d="M50 29 56 42 70 44 60 54 62 68 50 61 38 68 40 54 30 44 44 42Z" fill="#ff9c77"/><path d="m41 50 6 6 12-13" stroke="#381836" stroke-width="4" fill="none"/><circle cx="14" cy="50" r="2.6"/><circle cx="86" cy="50" r="2.6"/></svg>'}
+const progressKey='hackthai.boss.v1'
+try{const saved=JSON.parse(localStorage.getItem(progressKey));if(Array.isArray(saved)&&saved.length===2&&saved.every(x=>typeof x==='boolean'))done=saved}catch{}
+function remember(){try{localStorage.setItem(progressKey,JSON.stringify(done))}catch{}}
+function render(){
+remember()
+if(sound)sound.pause()
+root.className='s'+page
+root.innerHTML='<header class="hero"><div class="art"><img alt="'+['Thai Boss arriving on a suitcase','Thai Boss buying a mango from an elephant','Thai Boss on a jet ski','Thai Boss with his laptop in a hammock','Thai Boss checking his phone'][page]+'">'+(page===1?'<div class="sign" lang="th">'+th()+'<small lang="en">'+reading()+'</small></div>':'')+'</div><div class="top"><img class="logo" alt="Hack Thai Phuket">'+(page===0?'<span class="pill">'+icon(5)+'Phuket</span>':'<button onclick="go(0)">'+icon(12)+'Thai Boss</button>')+'</div><div class="title"><div class="label">'+labels[page]+'</div><h1>'+(page===3?guideTitle():titles[page])+'</h1></div>'+(page===4&&count()===2?stamp():'')+'</header><main>'+body()+'</main><nav>'+names.map((n,i)=>'<button '+(i===page?'class="active" aria-current="page"':'')+' onclick="go('+i+')">'+icon(i)+n+'</button>').join('')+'</nav>'
+root.querySelector('.art img').src=assets.images[page];root.querySelector('.logo').src=assets.logo
+}
+function go(i){if(i===3)visa=false;page=i;render();window.scrollTo(0,0)}
+function continueBtn(){if(count()===2)return next();return '<button class="tip" onclick="go('+(done.indexOf(false)+1||4)+')">'+icon(7)+'Phrase practised · Continue '+icon(10)+'</button>'}
+function heard(){done[0]=true;remember();if(page===1)document.querySelector('#continue').innerHTML=continueBtn()}
+function play(el){if(sound)sound.pause();sound=new Audio(assets.audio[voice]);el.classList.add('playing');sound.onended=()=>{el.classList.remove('playing');heard()};sound.play().catch(()=>{el.classList.remove('playing');el.innerText='Tap to retry audio'})}
+function display(content){popup.innerHTML=content+'<button class="primary" onclick="popup.close()">Done</button>';popup.showModal()}
+function seller(){heard();display('<div class="mini">HACK THAI PHUKET</div><div lang="th" class="thai">'+th()+'</div><p>It’s too expensive.</p>')}
+function hint(){display('<div class="mini">THAI BOSS</div><h2>Quick question.</h2><p>Would you be happy leaving the only thing that gets you home behind a rental desk?</p>')}
+function recap(){display('<div style="position:relative;background:center 45% / cover;border-radius:15px;height:270px;margin-bottom:18px">'+stamp()+'</div><div class="mini">HACK THAI PHUKET • 2/2</div><h2>Island Rookie</h2><p>First day in Phuket. Two missions down. Passport still in my pocket.</p>');popup.firstChild.style.backgroundImage='url('+assets.images[4]+')'}
+render()
+</script></body></html>
