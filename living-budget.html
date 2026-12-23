@@ -99,4 +99,4 @@ el('apply').onclick=()=>{if(!suggested)return;el('housing').value=suggested;el('
 document.addEventListener('input',()=>{el('saved').textContent='';guide();update()});
 el('save').onclick=()=>{if(!controls.every(x=>x.reportValidity())||!numeric('rate')||!numeric('months'))return;try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(controls.map(x=>[x.id,x.value]))));el('saved').textContent='Budget saved.'}catch{el('saved').textContent='Saving is unavailable in this browser.'}};
 guide();update();
-</script></html>
+</script><script data-ht-nav="budget" crossorigin="anonymous" integrity="sha384-ev87d0I0cT7rVZ7uW7BHV71vm2OL6GAcj+CcIht7boSthbRvMNsiA9RrQAGC3m9u" src="https://hackthai.com/ht-navigation-6a74cbabed.js"></script></html>

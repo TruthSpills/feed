@@ -38,4 +38,4 @@ $('#pay').onclick=()=>{try{sessionStorage.setItem(key,JSON.stringify(details))}c
 $('#send').onclick=()=>{const msg=['Assessment referral','Name: '+details.patient,'Nationality: '+details.nationality,'Contact email: '+details.email,'Payment reference: '+sessionId];if(details.ref)msg.push('Referral reference: '+details.ref);location.assign('https://wa.me/447903845563?text='+encodeURIComponent(msg.join('\n')))};
 $('#pdf').onclick=()=>window.print();
 if(sessionId){if(details.patient)summary();else{edit();$('#status').textContent='Enter your contact details to send your request. You do not need to pay again.'}}
-</script></html>
+</script><script data-ht-nav="assessment" crossorigin="anonymous" integrity="sha384-ev87d0I0cT7rVZ7uW7BHV71vm2OL6GAcj+CcIht7boSthbRvMNsiA9RrQAGC3m9u" src="https://hackthai.com/ht-navigation-6a74cbabed.js"></script></html>

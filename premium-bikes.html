@@ -23,4 +23,4 @@ const price='฿'+x.prices[t].toLocaleString('en-GB',{minimumFractionDigits:x.pr
 const msg='Hi Hack Thai! Is the '+x.year+' '+x.name+' available on '+day.value+' in Phuket? I saw the one-day rate of '+price+'. Please confirm the rate and rental requirements.';
 return '<article><img alt="'+x.name+'" src="'+x.img+'"><aside><small>'+x.year+' • '+x.tag+'</small><h2>'+x.name+'</h2><p>'+x.copy+'</p>'+(valid?'<footer><strong>'+price+'</strong> per day</footer><a target="_blank" rel="noopener" aria-label="Ask about '+x.name+' on WhatsApp" href="https://wa.me/447903845563?text='+encodeURIComponent(msg)+'">Check on WhatsApp ↗</a>':'<footer>Select a valid date</footer>')+'</aside></article>'}).join('')}
 buttons.forEach((b,i)=>b.onclick=()=>{group=i;buttons.forEach(v=>v.setAttribute('aria-pressed',v===b));show()});day.oninput=show;show()
-</script></html>
+</script><script data-ht-nav="bikes" crossorigin="anonymous" integrity="sha384-ev87d0I0cT7rVZ7uW7BHV71vm2OL6GAcj+CcIht7boSthbRvMNsiA9RrQAGC3m9u" src="https://hackthai.com/ht-navigation-6a74cbabed.js"></script></html>
