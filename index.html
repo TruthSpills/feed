@@ -687,10 +687,13 @@ if (creatorRecord() !== 'off') {
  if (firstCreator) storeCreator(firstCreator);
 }
 updateInstallLink();
+function checkoutCreator(){
+ return creatorRecord()==='off' ? null : savedCreator() || legacyCreator() || visitCode;
+}
 function checkoutUrl() {
  const url = new URL(ACCESS);
  url.searchParams.set('buy', 'book');
- const code = savedCreator() || legacyCreator() || visitCode;
+ const code = checkoutCreator();
  if (code) url.searchParams.set('ref', code);
  return url.href;
 }
@@ -980,7 +983,7 @@ const STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').ma
  const prefix = 'ht_metric_pending_';
  const endpoint = 'https://www.truth-spills.com/_functions/hackThaiFunnelEvent';
  const sending = new Set();
- function source() { return savedCreator() || legacyCreator() || validCreator(visitCode) || 'DIRECT'; }
+ function source() { return validCreator(checkoutCreator()) || 'DIRECT'; }
  async function send(key) {
   if (sending.has(key)) return;
   sending.add(key);
@@ -1089,14 +1092,16 @@ const buyBand=(t,p)=>`<div class="buy"><b>${esc(t)}</b><p>${esc(p)}</p>
  ${purchaseLink()}<div class="price">One payment · Arrival Kit, Island Map and Creator Maps</div>${memberLink}</div>`;
 
 const V={};
+// Internal day previews are content. Reserve creator entry URLs for actual shared links.
 const sharedDays = {"janelle": {"creator": "Janelle Ciara", "ref": "JANELLETHAI", "title": "Kathu reset & market night", "stops": [{"name": "Bang Wad Reservoir", "label": "Morning walk", "time": "45–60 min", "distance": "", "map": "https://www.google.com/maps/search/?api=1&query=7.8896%2C98.3315"}, {"name": "Divine Diva · Kathu", "label": "Facial or massage", "time": "60–90 min", "distance": "2.5 km pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.8991875%2C98.3519375"}, {"name": "Soléa Studio Phuket", "label": "Nails", "time": "2–3 hours", "distance": "700 m pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.899209%2C98.358192"}, {"name": "Chillva Market", "label": "Market supper", "time": "45–90 min", "distance": "1.9 km pin to pin", "map": "https://www.google.com/maps/search/?api=1&query=7.907278%2C98.37365"}], "tip": "Book both beauty stops ahead and check the market’s opening day."}};
-V['day-jayded']=()=>`<div class="hero"><h1>Jayded’s days out</h1><p>Open Creator Maps in your member guide to explore Jayded’s routes.</p><a class="btn" href="${ACCESS}?product=map&amp;ref=JAYDED">Open member guide</a> <a href="${ACCESS}?buy=book&amp;ref=JAYDED">Get Hack Thai</a></div>${foot()}`;
+V['day-jayded']=()=>`<div class="hero"><h1>Jayded’s days out</h1><p>Open Creator Maps in your member guide to explore Jayded’s routes.</p><a class="btn" href="${ACCESS}?product=map${savedCreator() ? '&amp;ref='+encodeURIComponent(savedCreator()) : ''}">Open member guide</a> <a data-checkout href="${checkoutUrl()}">Get Hack Thai</a></div>${foot()}`;
 for (const [slug,day] of Object.entries(sharedDays)) {
  const publicPath='/days/'+slug+'/';
+ const guideFile=()=>savedCreator()===day.ref?'guide.html':'guide-app.html';
  V['day-'+slug]=()=>`<div class="hero"><div class="kick">${esc(day.creator)} · Phuket</div><h1>${esc(day.title)}</h1><p class="sub">${day.stops.length} stops. Tap a place for the pin and suggested visit.</p></div>
  <div class="body"><p>${esc(day.tip)}</p>${day.stops.map((s,i)=>`<details class="card"><summary><b>${i+1}. ${esc(s.name)}</b> · ${esc(s.label)}</summary>${s.options ? `<p>${esc(s.time)}</p>${s.options.map(o=>`<p><a href="${esc(o.map)}" target="_blank" rel="noopener">${esc(o.name)} ↗</a><br>${esc(o.note)}</p>`).join('')}` : `<p>Allow ${esc(s.time)}${s.distance?' · '+esc(s.distance)+' from the previous stop':''}.</p><a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(s.map)}">Open Google Maps pin ↗</a>`}</details>`).join('')}
- <p><a class="btn" href="${publicPath}guide.html">Open driver cards &amp; Thai audio</a></p><div class="row"><a class="btn ghost sm" href="${publicPath}guide.html" download="Hack-Thai-${slug}-day.html">Download interactive day</a><button class="btn" data-send-day="${slug}">Send this day</button><a class="btn ghost sm" href="${publicPath}story.jpg" download="hack-thai-${slug}-story.jpg">Save Story card</a></div>
- <p data-share-feedback role="status"></p><h2>Make this day yours</h2><p>${slug==="jayded" ? "Open the paid day planner to build your own night with Jayded’s places." : `In the bundle, open Creator Maps → Plan a day with the creators → ${esc(day.title)}. Choose “Use this day” to save it and mix in your own stops.`}</p><a class="btn" href="${ACCESS}?buy=book&amp;ref=${day.ref}">Unlock the day planner</a> ${memberLink}</div>${foot()}`;
+ <p><a class="btn" href="${publicPath}${guideFile()}">Open driver cards &amp; Thai audio</a></p><div class="row"><a class="btn ghost sm" href="${publicPath}${guideFile()}" download="Hack-Thai-${slug}-day.html">Download interactive day</a><button class="btn" data-send-day="${slug}">Send this day</button><a class="btn ghost sm" href="${publicPath}story.jpg" download="hack-thai-${slug}-story.jpg">Save Story card</a></div>
+ <p data-share-feedback role="status"></p><h2>Make this day yours</h2><p>${slug==="jayded" ? "Open the paid day planner to build your own night with Jayded’s places." : `In the bundle, open Creator Maps → Plan a day with the creators → ${esc(day.title)}. Choose “Use this day” to save it and mix in your own stops.`}</p><a class="btn" data-checkout href="${checkoutUrl()}">Unlock the day planner</a> ${memberLink}</div>${foot()}`;
 }
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-send-day]');if(!b)return;
@@ -1195,7 +1200,7 @@ V.home=()=>`<div class="ht-touchdown">
  <div class="creator-preview-grid">${Object.entries(sharedDays).map(([slug,day]) => `<article class="card creator-preview-card">
  <img src="${slug === 'janelle' ? 'days/janelle/portrait.webp' : 'img/jayded-featured.webp'}" alt="" width="80" height="80" loading="lazy">
  <div class="creator-day-copy"><b>${day.creator}’s free day</b><small>${day.title}</small></div>
- <div class="creator-day-actions"><a class="btn" href="/days/${slug}/guide.html" download="Hack-Thai-${slug}-day.html" aria-label="Download ${day.creator}’s interactive day guide">Download interactive day</a><a href="/days/${slug}/" aria-label="Explore ${day.creator}’s interactive day">Explore this day →</a></div>
+ <div class="creator-day-actions"><a class="btn" href="/days/${slug}/${savedCreator()===day.ref?'guide.html':'guide-app.html'}" download="Hack-Thai-${slug}-day.html" aria-label="Download ${day.creator}’s interactive day guide">Download interactive day</a><a href="#day-${slug}" aria-label="Explore ${day.creator}’s interactive day">Explore this day →</a></div>
  </article>`).join('')}</div></section>
  <h2>Book it before you land</h2><div class="body">
  ${rentalLink()}
@@ -1217,7 +1222,7 @@ V.home=()=>`<div class="ht-touchdown">
  <h2>What’s in the full kit</h2><div class="body">
  ${TEASE.slice(0,3).map(([g,items])=>grpBlock(g,items.slice(0,3))).join('')}
  <button class="btn ghost sm" data-go="guide">See everything that’s inside</button></div>
- <div class="body"><b>Try a creator day</b><p><a href="/days/janelle/">Janelle’s Kathu day</a></p></div>
+ <div class="body"><b>Try a creator day</b><p><a href="#day-janelle">Janelle’s Kathu day</a></p></div>
  <h2>Pick your day for you</h2><div class="body">${wheelCard()}</div>
  ${buyBand('66 pages. Written here, not scraped.','Every beach, every scam, what things actually cost, and the stuff nobody tells you until it’s too late.')}
  ${foot()}`;
@@ -1289,25 +1294,13 @@ V.jobs=()=>{
  <a class="offer" href="/living-budget.html"><span class="t"><b>Could you afford to live in Thailand?</b><small>Plan your monthly budget in pounds or baht</small></span><span class="go" aria-hidden="true">›</span></a><p class="note" style="margin:14px 2px 0">Roles are posted by the companies themselves. Always apply on their own page, and never pay anyone to apply.</p></div>
  ${foot()}`};
 
-function assessmentSection(){
- return `<h2>Help and health</h2><div class="body"><button class="offer" data-go="cannabis-assessment"><span class="ic">${ic('sos')}</span><span class="t"><b>Cannabis medical certificate assessment</b><small>Referral for your medical assessment</small></span><span class="go">›</span></button></div>`;
+function assessmentGuideUrl(){
+ const code=savedCreator();
+ return '/medical-assessment.html'+(code?'?ref='+encodeURIComponent(code):'');
 }
-V['cannabis-assessment']=()=>`<div class="hero"><div class="kick">Arrival Kit · Help and health</div><h1>Cannabis medical certificate <em>assessment.</em></h1></div>
- <div class="body"><div class="card"><h3>Referral for your medical assessment</h3><a class="btn ghost sm" href="/assessment.html${savedCreator() ? '?ref=' + encodeURIComponent(savedCreator()) : ''}">Start my referral</a></div>
- <div class="card"><h3>Travelling with cannabis?</h3><p>Thailand requires a valid local prescription for cannabis flower. Check the official visitor guidance before you travel.</p><a href="https://www.thailand.go.th/useful-information-detail/cannabis-now-strictly-regulated-in-thailand--important-notice-for-tourists" target="_blank" rel="noopener noreferrer">Read Thailand’s visitor guidance</a></div>
- <button class="btn ghost sm" data-share-assessment>Share this guide</button><p class="note" id="assessment-share-status" role="status"></p></div>${foot()}`;
-document.addEventListener('click',async event=>{
- if(!event.target.closest('[data-share-assessment]'))return;
- const url=new URL('https://hackthai.com/');
- const creator=savedCreator();
- if(creator)url.searchParams.set('ref',creator);
- url.hash='cannabis-assessment';
- const status=document.getElementById('assessment-share-status');
- try{
-  if(navigator.share){await navigator.share({title:'Cannabis medical certificate assessment in Phuket',url:url.href});return;}
-  await navigator.clipboard.writeText(url.href);status.textContent='Link copied.';
- }catch(error){if(error.name!=='AbortError')status.textContent=url.href;}
-});
+function assessmentSection(){
+ return `<h2>Help and health</h2><div class="body"><a class="offer" href="${assessmentGuideUrl()}"><span class="ic">${ic('sos')}</span><span class="t"><b>Medical Assessment</b><small>Visitor guidance and assessment referral</small></span><span class="go" aria-hidden="true">›</span></a></div>`;
+}
 
 V.guide=()=>`<div class="hero"><div class="kick">The Arrival Kit</div><h1>What’s <em>inside.</em></h1>
  <p class="sub">66 pages, ten sections. Here’s every page — the padlocked ones open when you get the kit.</p></div>
@@ -1320,7 +1313,7 @@ V.guide=()=>`<div class="hero"><div class="kick">The Arrival Kit</div><h1>What�
  <h2>A real page from the kit<span class="free-tag">Free</span></h2><div class="body">
  <p class="note" style="margin:0 2px 12px">This is one page, exactly as it appears inside. There are 65 more.</p>
  ${sampleCard()}</div>
- <div class="body"><b>Try a creator day</b><p><a href="/days/janelle/">Janelle’s Kathu day</a></p></div>
+ <div class="body"><b>Try a creator day</b><p><a href="#day-janelle">Janelle’s Kathu day</a></p></div>
  <h2>Pick your day for you</h2><div class="body">${wheelCard()}</div>
  <h2>In the full kit</h2><div class="body">
  ${TEASE.map(([g,items])=>grpBlock(g,items)).join('')}</div>
@@ -1339,7 +1332,7 @@ V.sos=()=>`<div class="hero"><div class="kick">Emergency<span class="free-tag">A
 function foot(){return `<footer>Hack Thai by Truth Spills · Phuket<br>
  Some links are affiliate links — they cost you nothing extra.<br>
  <a href="${IG}" target="_blank" rel="noopener" style="color:var(--gold)">@truthspillsmentor</a>
- ${savedCreator() ? '<br>Creator: ' + esc(creatorNames.get(savedCreator())) + ' · <a href="https://hackthai.com/?ref=' + savedCreator() + '">Your creator link</a>' : ''}${offerAds?.footer()||''}</footer>`}
+ ${savedCreator() ? '<br>Saved referral · ' + esc(creatorNames.get(savedCreator())) + ' · <a href="https://hackthai.com/?ref=' + savedCreator() + '">Creator link</a>' : ''}${offerAds?.footer()||''}</footer>`}
 
 function render(){
  $('#main').innerHTML=(V[view]||V.home)();
@@ -1357,6 +1350,11 @@ function go(v,push){
 }
 function routeFromHash(){
  const route=location.hash.slice(1);
+ // Earlier assessment bookmarks and links now lead to the standalone visitor guide.
+ if(!Object.hasOwn(V,route) && /^[a-z]+-assessment$/i.test(route)){
+  location.replace(assessmentGuideUrl());
+  return 'home';
+ }
  return Object.prototype.hasOwnProperty.call(V,route)?route:'home';
 }
 // Direct offer links keep the free app underneath, with the original query and creator code.
@@ -1373,7 +1371,10 @@ if (view === 'jobs' && !history.state?.v &&
     creatorQuery.get('utm_content') === 'jobs_reel_18081291152472323') {
   view = 'home';
 }
-if (new URLSearchParams(location.search).get("creatorUpgrade") === "1" && /^day-(janelle|jayded)$/.test(view)) location.replace(ACCESS+"?buy=book&ref="+encodeURIComponent(view==="day-jayded"?"JAYDED":sharedDays.janelle.ref));
+if (new URLSearchParams(location.search).get("creatorUpgrade") === "1" && /^day-(janelle|jayded)$/.test(view)) {
+ const direct=creatorRecord()!=='off' && !checkoutCreator();
+ location.replace(direct ? ACCESS+'?buy=book&ref='+encodeURIComponent(view==='day-jayded'?'JAYDED':sharedDays.janelle.ref) : checkoutUrl());
+}
 const resumeOffer=initialOffer && history.state?.htOffer===initialOffer;
 if(!resumeOffer)try{history.replaceState({...history.state,v:view},'','#'+view)}catch(e){}
 addEventListener('popstate',e=>{
@@ -1602,7 +1603,7 @@ function sheet(lock,key=unlockFor(lock),push=true){
   for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
    const val=params.get(k);if(val)target.searchParams.set(k,val.slice(0,180));
   }
-  const creator=savedCreator()||legacyCreator()||visitCode;
+  const creator=checkoutCreator();
   if(creator)target.searchParams.set('ref',creator);
   return target.href.replaceAll('&','&amp;');
  };

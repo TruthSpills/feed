@@ -1,0 +1,57 @@
+<!doctype html>
+<html data-island="health" lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211625">
+<meta name="referrer" content="same-origin">
+<title>Medical Assessment · Hack Thai Phuket</title>
+<link rel="icon" href="/img/sunset-192.png">
+<link rel="stylesheet" href="/ht-ui-v4.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,sans-serif;background:#211625;color:#fff1dc}
+main{max-width:36rem;margin:auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:14px;font-size:.75rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#ffd39e}
+h1{margin:22px 0 16px}
+.card{background:#2c1e32;border:1px solid #523854;padding:20px;border-radius:18px;margin:16px 0}
+h2{font-size:1.17em;line-height:1.28;margin:0 0 10px}
+p{margin:0 0 12px;color:#dbc9d9}
+a{color:#ffd39e;text-underline-offset:.2em}
+.action{font:inherit;font-weight:750;text-align:center;cursor:pointer;width:100%;display:block;border-radius:28px;padding:12px 15px;background:#ffd39e;color:#211625;border:0;text-decoration:none}
+button.action{background:transparent;border:1px solid #ffd39e;color:#ffd39e}
+#status{margin:12px 0;overflow-wrap:anywhere}
+</style></head>
+<body><main>
+<div class="brand">Arrival Kit · Help and health</div>
+<h1>Medical Assessment</h1>
+<div class="card"><h2>Cannabis medical certificate assessment</h2>
+<p>A qualified clinician will carry out your assessment. The ฿888 fee covers your assessment and your medical certificate if approved.</p>
+<a id="start" class="action" href="/assessment.html">Start my referral</a></div>
+<div class="card"><h2>Travelling with cannabis?</h2><p>Thailand requires a valid local prescription for cannabis flower. Check the official visitor guidance before you travel.</p><a href="https://www.thailand.go.th/useful-information-detail/cannabis-now-strictly-regulated-in-thailand--important-notice-for-tourists" target="_blank" rel="noopener noreferrer">Read Thailand’s visitor guidance</a></div>
+<button class="action" type="button" id="share">Share this guide</button>
+<p role="status" id="status"></p>
+</main><script>
+(()=>{
+ const canonical=new URL('https://hackthai.com/medical-assessment.html');
+ const start=document.getElementById('start');
+ const next=new URL(start.href);
+ const cookie=k=>{try{return document.cookie.split('; ').find(s=>s.startsWith(k+'='))?.slice(k.length+1)}catch{return null}};
+ let saved;
+ try{saved=localStorage.getItem('ht_creator_v2')}catch{}
+ const [old,expiry]=(cookie('ht_creator')||'').split('.');
+ const code=saved||cookie('ht_creator_v2')||(Number(expiry)>Date.now()&&old)||new URLSearchParams(location.search).get('ref');
+ if(code&&code!=='off'&&/^[A-Za-z0-9_-]{1,32}$/.test(code)){
+  next.searchParams.set('ref',code);canonical.searchParams.set('ref',code);start.href=next.href;
+ }
+ document.getElementById('share').onclick=async()=>{
+  const status=document.getElementById('status');
+  try{
+   if(navigator.share){await navigator.share({title:document.title,url:canonical.href});return}
+   await navigator.clipboard.writeText(canonical.href);status.textContent='Link copied.';
+  }catch(error){if(error.name!=='AbortError')status.textContent=canonical.href}
+ };
+})();
+</script>
+<script data-ht-nav="health" crossorigin="anonymous" integrity="sha384-AVUe1jk6aC8El7fZe7rebptLlQx2LIqqr63BoDeQ+aTeLw++9a1ULV8v8f8Jco0D" src="https://hackthai.com/ht-nav-island-v3.js"></script>
+</body></html>
