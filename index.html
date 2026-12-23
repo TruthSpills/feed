@@ -161,6 +161,249 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffc27a3
 .sheet p{color:var(--mut);font-size:14.5px;line-height:1.55;margin-bottom:16px}
 .sheet .row{display:flex;gap:10px;margin-top:10px}
 .sheet .row .btn{flex:1}
+/* Hack Thai founding membership */
+html:has(.ofr[open]),body:has(.ofr[open]){overflow:hidden}
+dialog.ofr{--ink:#211625;--paper:#fff1dc;--peach:#ffd39e;--mint:#71efd2;--edge:#624060;--panel:#301d35;display:none;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#140b18;color:var(--paper);overscroll-behavior:contain;overflow:auto;scroll-padding:62px 0 calc(150px + env(safe-area-inset-bottom));text-align:left;-webkit-font-smoothing:antialiased}
+dialog.ofr[open]{display:block}
+.ofr .of-shell{width:100%;max-width:490px;min-height:100%;margin:auto;background:var(--ink);position:relative;isolation:isolate}
+.ofr *{box-sizing:border-box}
+.ofr :is(button,a,summary){cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ofr :is(button,a,summary):active{filter:brightness(.9)}
+.ofr :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.ofr :is(h2,h3){display:block;color:var(--paper);margin:0;font:italic 900 24px/1.05 HTMont,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.035em;text-wrap:balance}
+.ofr h2:before,.ofr h2:after{content:none}
+.ofr em{font-style:inherit;color:var(--peach)}
+.ofr p{font-size:15px;line-height:1.44;color:#e7d7e8;margin:0;text-wrap:pretty}
+.ofr img{display:block;width:100%;object-fit:cover}
+.ofr a{text-decoration:none}
+.ofr button{background:transparent;color:inherit;text-align:inherit;border:0}
+.ofr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ofr summary{list-style:none}
+.ofr summary::-webkit-details-marker{display:none}
+.of-bar{position:sticky;top:0;z-index:6;height:0}
+.ofr .of-x{position:absolute;top:calc(11px + env(safe-area-inset-top));right:12px;border:1px solid #ffffff35;background:#190e21ce;color:white;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font:400 25px/1 system-ui}
+.of-hero{height:clamp(335px,calc(100svh - 332px - env(safe-area-inset-bottom)),735px);position:relative;overflow:hidden;background:#40233f}
+.of-hero>img{position:absolute;inset:0;height:100%;object-position:50% 48%}
+.of-hero:after{position:absolute;content:"";inset:0;background:linear-gradient(#24112eaa,transparent 38%,transparent 58%,#21162558 68%,#211625 99%)}
+.of-hero>div{position:absolute;z-index:1;left:17px;right:17px}
+.of-top{top:calc(12px + env(safe-area-inset-top))}
+.ofr .of-top img{width:45px;filter:drop-shadow(0 2px 7px #31172f66);margin-bottom:9px}
+.ofr .of-top h2{font-size:clamp(28px,8.3vw,39px);line-height:1.02;text-shadow:0 2px 14px #1b0b28aa}
+.ofr .of-low{bottom:7px}
+.ofr .of-low p{font-weight:650;color:var(--paper);font-size:clamp(15px,4.1vw,17px);line-height:1.35;text-shadow:0 2px 7px #1b0b28b0}
+.ofr .of-micro{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.11em;color:var(--peach);font-size:10.5px;line-height:1.4}
+.ofr .of-badge{display:flex;align-items:center;gap:7px;border:1px solid #ffd39e65;padding:7px 11px;border-radius:30px;font-weight:750;background:#201122a8;color:#ffe4bd;font-size:11.5px;position:absolute;top:8px;right:50px}
+.of-badge svg{width:14px;height:14px;fill:#ffd39e;stroke:none}
+.of-response{margin:6px 15px 0;position:relative}
+.ofr .of-demo{background:#37213c;border:1px solid #754570;border-radius:16px;color:var(--paper);overflow:hidden}
+.ofr .of-demo>button,.ofr .of-demo>summary,.ofr .of-demo>div{display:flex;align-items:center;gap:12px;width:100%;padding:10px 13px;min-height:62px}
+.ofr .of-demo b{display:block;font-size:16px;line-height:1.3;margin-top:1px}
+.ofr .of-circle{height:37px;width:37px;background:var(--mint);color:var(--ink);display:grid;place-items:center;border-radius:50%;flex:none}
+.ofr .of-circle svg{width:19px;height:19px}
+.ofr .of-wave{display:flex;margin-left:auto;align-items:center;gap:3px;height:30px;color:var(--mint)}
+.of-wave i{display:block;width:3px;background:currentColor;border-radius:6px;opacity:.85}
+.ofr [data-playing] .of-circle{box-shadow:0 0 0 4px #71efd226}
+.ofr [data-playing] .of-wave i{animation:ofSound .45s alternate infinite}
+.ofr [data-playing] .of-wave i:nth-child(even){animation-delay:-.32s}
+@keyframes ofSound{to{transform:scaleY(.3)}}
+.of-inside{padding:12px 15px 6px}
+.of-inside>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ofr .of-inside .of-micro{color:#e6cbdf}
+.ofr .of-inside svg{height:15px;color:var(--peach)}
+.ofr .of-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0}
+.of-links button{display:grid;justify-items:center;gap:5px;min-width:0;font-weight:750;font-size:13px;line-height:1.2}
+.of-links img{height:clamp(47px,7svh,74px);border:1px solid #ffffff26;border-radius:12px;background:#5f4e60}
+.of-links button:hover img{border-color:#ffd39e}
+.ofr .of-in{padding:2px 15px 14px;min-width:0}
+.ofr .of-section{margin:20px 0;overflow:hidden;border-radius:20px;border:1px solid var(--edge);background:var(--panel)}
+.ofr .of-cap{padding:16px}
+.ofr .of-cap .of-micro{margin-bottom:7px;color:var(--mint)}
+.ofr .of-cap h3{margin-bottom:9px}
+.ofr .of-ride-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 12px 12px}
+.ofr .of-ride-pair a{display:block;overflow:hidden;border-radius:13px;background:#4b304e;color:var(--paper);min-width:0}
+.ofr .of-ride-pair img{aspect-ratio:1.62;object-position:50% 50%}
+.ofr .of-ride-pair b,.ofr .of-text-link{display:flex;align-items:center;justify-content:space-between;gap:4px;font-weight:750;font-size:15px;line-height:1.2;color:var(--peach);min-height:45px;padding:10px}
+.ofr .of-text-link{padding:10px 0 0;gap:8px}
+.ofr .of-section>img{aspect-ratio:1.8;object-position:center 52%}
+.ofr .of-map>img{aspect-ratio:1.4}
+.ofr .of-phrase{display:flex;align-items:center;gap:11px;width:100%;padding:12px 0 0;margin-top:12px;border-top:1px solid #68456a}
+.of-phrase b{display:block;font-size:16px}
+.of-phrase small{display:block;font-size:14px;line-height:1.5;color:#dbbfd7}
+.ofr .of-address{padding:0 14px 14px}
+.ofr .of-address span{display:block;font-size:21px;color:var(--paper)}
+.ofr .of-expand{margin-left:auto}
+.ofr [open] .of-expand{transform:rotate(180deg)}
+.ofr .of-cap details{margin-top:14px}
+.ofr .of-job-stamp{border-top:1px solid var(--edge);margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:12px;color:var(--paper);font-size:14px}
+.ofr .of-job-stamp .of-micro{color:var(--peach);margin:0}
+.ofr .of-day{display:flex;align-items:center;gap:14px}
+.ofr .of-day img{width:80px;height:94px;border-radius:14px}
+.ofr .of-day h3{margin:0}
+.ofr .of-track{display:grid;list-style:none;gap:0;margin:14px 0 6px;padding:0}
+.ofr .of-track li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700;position:relative;padding:5px 0}
+.ofr .of-track li+li:before{position:absolute;top:-6px;left:11px;width:2px;height:12px;background:#e3ae87;content:""}
+.of-track i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--peach);font:800 12px system-ui;color:var(--ink)}
+.ofr .of-extra{display:flex;align-items:center;gap:13px;margin-top:14px;padding-top:14px;border-top:1px solid var(--edge);color:var(--paper);font-size:16px;font-weight:750}
+.ofr .of-extra img{width:82px;height:88px;border-radius:12px}
+.of-extra svg{margin-left:auto;color:var(--peach)}
+.ofr .of-after{border:1px solid #a47366;border-radius:20px;background:linear-gradient(145deg,#512c48,#301d35);padding:20px 17px}
+.ofr .of-after h3{margin:9px 0 12px;font-size:29px}
+.ofr .of-after p{color:#ffeeda;margin-top:9px;font-size:15px}
+.ofr .of-after p:last-child{padding-top:13px;border-top:1px solid #ffffff26}
+.ofr .of-end{margin-top:13px;display:grid;gap:8px}
+.ofr .of-end :is(button,a){display:flex;align-items:center;justify-content:center;border:1px solid #825173;border-radius:12px;min-height:46px;font-weight:700;color:var(--peach);font-size:15px;text-align:center;padding:9px}
+.ofr .of-buy{position:sticky;bottom:0;z-index:4;padding:10px 15px calc(6px + env(safe-area-inset-bottom));background:#211625;box-shadow:0 -12px 15px -8px #211625ab}
+.ofr .of-buy a{display:flex;align-items:center;justify-content:center;border-radius:15px;font-weight:780;gap:9px;min-height:44px}
+.ofr .of-buy .of-paid{color:var(--ink);background:var(--peach);padding:11px 7px;flex-direction:column;font-size:19px;gap:2px;line-height:1.24}
+.ofr .of-paid small{font-size:13px;font-weight:640}
+.ofr .of-free{color:#8ef5dc;font-size:16px;margin-top:3px}
+.ofr .of-free svg{width:18px}
+.ofr .of-buy a:hover,.ofr .of-extra:hover,.ofr .of-ride-pair a:hover{filter:brightness(1.09)}
+.ofr .of-hero[data-scene=map]>img{object-position:50% 37%}
+@media(max-width:850px) and (max-height:745px){
+ .ofr .of-top img{width:34px;margin-bottom:6px}
+ .ofr .of-top h2{font-size:clamp(25px,7.3vw,31px)}
+ .ofr .of-hero{height:clamp(292px,calc(100svh - 291px - env(safe-area-inset-bottom)),480px)}
+ .ofr .of-low p{font-size:15px}
+ .ofr .of-badge{top:5px;font-size:10px}
+ .ofr .of-hero>img{object-position:50% 35%}
+ .ofr .of-demo>button,.ofr .of-demo>summary,.ofr .of-demo>div{min-height:52px;padding:6px 10px}
+ .ofr .of-links img{height:42px}
+ .ofr .of-inside{padding-top:9px}
+ .ofr .of-inside>div{margin-bottom:5px}
+ .ofr .of-buy{padding-top:6px;padding-bottom:env(safe-area-inset-bottom,0px)}
+ .ofr .of-buy .of-paid{font-size:17px;padding:8px 6px}
+ .ofr .of-wave{gap:2px}
+}
+@media(min-width:851px){
+ .ofr .of-shell{max-width:1060px;display:grid;grid-template-columns:minmax(370px,46%) 1fr;gap:0 16px;align-items:start;padding:0 18px 0 0}
+ .ofr .of-front{position:sticky;top:0;grid-area:1 / 1;min-height:100svh}
+ .ofr .of-hero{height:clamp(350px,calc(100dvh - 335px),870px)}
+ .ofr .of-buy{position:sticky;top:calc(100dvh - 129px);bottom:auto;align-self:start;grid-area:1 / 1;background:#211625}
+ .ofr .of-in{grid-area:1 / 2;padding:6px 0 30px}
+ .ofr .of-bar{position:sticky;grid-area:1 / 1;top:0}
+ .ofr .of-section{margin-top:12px}
+ .ofr .of-links img{height:54px}
+ .ofr .of-x{right:12px}
+ .ofr .of-ride-pair img{aspect-ratio:1.62}
+}
+@media(min-width:851px) and (max-height:710px){
+ .ofr .of-inside{display:none}
+ .ofr .of-hero{height:max(295px,calc(100dvh - 210px))}
+}
+@media(max-height:525px) and (orientation:landscape){
+ .ofr .of-front,.ofr .of-buy{position:static}
+ .ofr .of-shell{display:block;max-width:530px;padding:0}
+ .ofr .of-buy{position:sticky;bottom:0;top:auto}
+}
+@media(prefers-reduced-motion:reduce){.ofr *{animation:none!important;scroll-behavior:auto!important}}
+.ofr .of-ticket{width:100%;display:flex;align-items:center;gap:11px;color:var(--mint);border-radius:13px;padding:9px 12px;font-size:16px;font-weight:800;line-height:1.22;background:#16363aee;border:1px solid #71efd263;margin-top:10px}
+.ofr .of-ticket small{display:block;font-size:12px;line-height:1.3;color:#d0e7e2;font-weight:550;margin-top:2px}
+.ofr .of-ticket svg:first-child{width:26px;height:26px;transform:rotate(-13deg)}
+.ofr .of-ticket svg:last-child{margin-left:auto;width:18px}
+.ofr .of-deals{background:radial-gradient(ellipse at top left,#244242 0,transparent 66%),var(--panel)}
+.ofr .of-calc{margin:15px 0;background:#170e1cab;border-radius:15px;padding:14px}
+.ofr .of-calc p{font-size:14px}
+.ofr .of-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.ofr .of-choices button{border-radius:11px;min-height:44px;border:1px solid #75517b;text-align:center;font-weight:750}
+.ofr .of-choices button[aria-pressed=true]{background:var(--mint);color:#211625;border-color:var(--mint)}
+.ofr .of-calc output{font-weight:750;font-size:17px;line-height:1.3;color:var(--peach);display:block;min-height:2.6em}
+.ofr .of-fine{font-size:13px}
+.ofr .of-hero:after{background:linear-gradient(#24112e9c,transparent 33%,transparent 49%,#211625b0 73%,#211625 99%)}
+@media(max-width:850px) and (max-height:745px){
+ .ofr .of-ticket{margin-top:6px;font-size:14px;padding:7px 9px;gap:7px}
+ .ofr .of-ticket small{font-size:11px}
+ .ofr .of-ticket svg:first-child{width:21px}
+ .ofr .of-ticket svg:last-child{width:14px}
+}
+
+.ofr .of-map>img{aspect-ratio:37/40}
+.ofr .of-hero[data-scene=price]>img{object-position:50% 50%}
+.ofr .of-hero[data-scene=jobs]>img{object-position:50% 55%}
+.ofr .of-hero[data-scene=any]>img{object-position:50% 48%}
+.ofr .of-ride-pair a:focus{outline:2px solid var(--mint);outline-offset:2px}
+.ofr .of-section:focus{outline-offset:-2px}
+@media(max-height:745px), (min-width:851px) and (max-height:920px){
+ .ofr .of-hero[data-scene=any]>img{object-position:50% 35%}
+ .ofr .of-hero[data-scene=map] .of-low p,.ofr .of-hero[data-scene=price] .of-low p{display:none}
+}
+@media(max-width:365px){
+ .ofr .of-wave{display:none}
+ .ofr .of-ticket{font-size:14px;padding-inline:8px;gap:7px}
+ .ofr .of-ticket small{font-size:11px}
+ .ofr .of-badge{font-size:10px;padding:7px 9px}
+ .ofr .of-buy .of-paid{font-size:18px}
+}
+@media(min-width:851px){
+ .ofr .of-front:has(.of-response [open]) .of-inside{display:none}
+ .ofr .of-front:has(.of-response [open]) .of-hero{height:max(295px,calc(100dvh - 324px))}
+ .ofr .of-in{scroll-padding:12px}
+}
+@media(min-width:851px) and (max-height:710px){
+ .ofr .of-top h2{font-size:30px}
+ .ofr .of-top img{width:36px}
+ .ofr .of-low p{display:none}
+}
+.ofr .of-tabs{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:7px;margin:14px 0 0}
+.ofr .of-tabs button{display:grid;justify-items:center;align-content:center;line-height:1.3;padding:9px 3px;font-weight:650;border-radius:11px;background:#271a30;border:1px solid #826088;font-size:13px}
+.ofr .of-tabs button b{display:block;font-size:16px}
+.ofr .of-tabs [aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#142727}
+.ofr .of-deals .of-calc{overflow:hidden;margin:11px 0 14px;padding:0;border:1px solid #8167806e}
+.ofr .of-est{padding:14px}
+.ofr .of-calc .of-fine,.ofr .of-cap p.of-fine{font-size:13px;color:#d3c0d5;margin-top:10px}
+.ofr .of-calc .of-fine{padding-top:10px;border-top:1px solid var(--edge)}
+.ofr .of-villa{display:grid;background:#221524;position:relative;isolation:isolate}
+.ofr .of-villa>img{position:absolute;inset:0;height:100%;z-index:-1}
+.ofr .of-villa>div{padding:42px 14px 13px;background:linear-gradient(transparent,#180e20ee);color:var(--paper)}
+.ofr .of-villa strong{font:italic 900 21px/1 HTMont,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.ofr .of-villa .of-micro{margin-bottom:4px;color:var(--paper)}
+.ofr .of-calc output{min-height:0;font-size:20px}
+.ofr .of-calc output span{display:block;color:#eee0ed;font-weight:550;font-size:15px;margin-bottom:3px}
+.ofr [data-example=villa] .of-choices{grid-template-columns:1fr 1fr}
+.ofr .of-calc .of-choices{margin:10px 0 12px}
+.ofr .of-calc .of-choices button{font-size:14px}
+.ofr .of-cap .of-more strong{color:var(--peach)}
+.ofr .of-hero[data-scene=map] .of-low p{display:none}
+.ofr .of-hero[data-scene=map]:after{background:linear-gradient(#21162591,transparent 53%,transparent 71%,#211625 95%)}
+.ofr .of-hero[data-scene=map]>img{object-position:50% 44%}
+@media(max-width:365px){.ofr .of-tabs button{font-size:12px}.ofr .of-tabs button b{font-size:14px}}
+/* Optional, non-blocking offer controls. The main actions remain available either way. */
+.ht-ad-box[hidden], [data-ht-ad-settings][hidden],.ofr .of-end [data-ht-ad-settings][hidden]{display:none}
+.ht-ad-box{background:#2c2033;border:1px solid #755675;border-radius:14px;padding:11px 13px;margin:12px auto;max-width:510px;text-align:left;color:#fff1dc}
+.ht-ad-box p,.ofr .ht-ad-box p{font:500 14px/1.35 system-ui,sans-serif;margin:0;color:#fff1dc}
+.ht-ad-box>div{display:flex;gap:9px;margin-top:9px}
+.ht-ad-box button,.ofr .ht-ad-box button{display:block;flex:1;min-height:42px;border-radius:10px;background:#432e4a;border:1px solid #a68ba9;color:#ffeaca;text-align:center;font:700 14px/1.2 system-ui,sans-serif}
+.ht-ad-box button:hover,.ofr .ht-ad-box button:hover{border-color:#71efd2}
+footer [data-ht-ad-settings]{margin:8px auto;display:block;color:#ffd39e;text-decoration:underline;padding:10px}
+@media(max-width:850px){
+ .ofr.of-choosing .of-shell{display:flex;flex-direction:column}
+ .ofr.of-choosing .of-front,.ofr.of-choosing .of-in{display:contents}
+ .ofr.of-choosing .ht-ad-box{order:1;margin:8px 15px 0;padding:9px 12px;max-width:none}
+ .ofr.of-choosing .ht-ad-box p{font-size:13px;line-height:1.3}
+ .ofr.of-choosing .ht-ad-box>div{margin-top:6px}
+ .ofr.of-choosing .of-inside{order:2}
+ .ofr.of-choosing :is(.of-section,.of-after,.of-end){order:3;margin-inline:15px}
+ .ofr.of-choosing .of-buy{order:4}
+ .ofr.of-choosing .of-hero{min-height:280px;flex-shrink:0}
+ .ofr.of-choosing .of-bar{position:sticky;flex:none}
+}
+@media(max-width:850px) and (min-height:750px){
+ .ofr.of-choosing .of-hero{height:clamp(320px,calc(100svh - 440px - env(safe-area-inset-bottom)),630px)}
+}
+@media(max-width:850px) and (max-height:749px){
+ .ofr.of-choosing .of-hero{min-height:239px;height:max(239px,calc(100svh - 407px - env(safe-area-inset-bottom)))}
+ .ofr.of-choosing .of-low p{display:none}
+ .ofr.of-choosing .of-hero>img{object-position:50% 34%}
+ .ofr.of-choosing .of-top h2{font-size:23px}
+}
+@media(max-width:850px){
+ .ofr.of-choosing .of-hero[data-scene=any]>img{object-position:50% 31%}
+ .ofr.of-choosing .of-hero[data-scene=any] h2{font-size:clamp(21px,3.3svh,32px)}
+}
+@media(max-width:850px) and (max-height:630px){
+ .ofr.of-choosing .of-hero[data-scene=any]>img{object-position:50% 27%}
+ .ofr.of-choosing .of-inside{padding-top:24px}
+}
 /* brand + nights + sample */
 .cover{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line);margin:0 0 4px}
 .strip{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin:14px 0 0}
@@ -532,6 +775,7 @@ async function refreshBatches(){
   if(!validDates(dates))return;
   batchDates=dates;
   document.querySelectorAll('[data-job-updates]').forEach(el=>el.innerHTML=batchMarkup());
+  document.querySelectorAll('[data-offer-date]').forEach(el=>el.textContent=offerDate());
   localStorage.setItem(batchKey,JSON.stringify(dates));
  }catch{} // Keep the last successful preview offline.
 }
@@ -937,11 +1181,11 @@ V.home=()=>`<div class="ht-touchdown">
  ${tripCard()}
 <div class="body"><button type="button" class="tb-open" data-tboss="home"><small>YOUR ISLAND GUIDE</small><b>Meet Thai Boss</b><span>Speak Thai · Safety Watch</span><strong>Start here →</strong></button></div> <div class="body">${memberLink}</div>
  <section class="body" aria-label="The £22 Hack Thai bundle"><div class="buy bundle-intro">
- <b>Your Phuket toolkit · £22</b><p>One payment. Three ways to explore.</p>
+ <b>Your Phuket toolkit · £22</b><p>Join the first 1,000 founding members.</p>
  <ul><li><strong>Arrival Kit</strong> — airport, transport, costs and local know-how.</li>
  <li><strong>Island Map</strong> — beaches, food, viewpoints and places to save.</li>
  <li><strong>Creator Maps</strong> — Phuket picks from creators on the island.</li></ul>
- ${purchaseLink()}<div class="price">One-time purchase · No subscription</div></div></section>
+ ${purchaseLink()}<div class="price">Founding membership · 12 months · No automatic renewal</div></div></section>
 
  <div class="body"><button class="offer" data-go="naka-market"><span class="t"><b>Naka Weekend Market</b><small>Open the map pin or show your driver the address in Thai</small></span><span class="go">›</span></button></div>
  <div class="body"><button class="offer" data-go="area-map"><span class="t"><b>Explore the free Phuket area map</b><small>Tap Bang Tao or another area for Google Maps</small></span><span class="go" aria-hidden="true">›</span></button></div>
@@ -998,7 +1242,7 @@ V['area-map']=()=>{loadAtlas();return `<div class="hero"><div class="kick">Free 
  <details class="card"><summary>Choose an area by name</summary><div class="area-list">
  ${mapAreas.map(([name])=>`<a href="${areaUrl(name)}" target="_blank" rel="noopener">${name}</a>`).join('')}</div></details></div>
  <h2>Places map · Locked</h2><div class="body"><div class="card"><div data-atlas="locked" aria-label="Preview of three landmark pins on Phuket"><button disabled data-pin="Big Buddha" data-ll="7.8277297,98.3128109">1</button><button disabled data-pin="Wat Chalong" data-ll="7.84667,98.3367">2</button><button disabled data-pin="Naka" data-ll="7.8807253,98.3656356">3</button></div>
- <p>1 · Big Buddha<br>2 · Wat Chalong<br>3 · Naka Weekend Market</p></div></div>
+ <p>1 · Big Buddha<br>2 · Wat Chalong<br>3 · Naka Weekend Market</p></div><button class="lock" data-lock="map"><span class="ln">Open the rest of the pins</span><span class="pad">${ic('lock')}</span></button></div>
  ${buyBand('Unlock the full Island Map','Get the places behind the pins, from viewpoints and temples to markets and beaches.')}
  ${foot()}`};
 V['naka-market']=()=>`<div class="hero"><div class="kick">Wichit · Phuket</div><h1>Naka Weekend Market</h1></div>
@@ -1040,6 +1284,7 @@ V.jobs=()=>{
  return `<div class="hero"><div class="kick">Hack Thai · Jobs<span class="free-tag">Preview</span></div>
  <h1>Remote <em>jobs.</em></h1><p class="sub">See when new roles landed in the Arrival Kit.</p></div>
  <div class="body"><button type="button" class="tb-open tb-jobs" data-tboss="jobs"><small>THAI BOSS</small><b>Work from Phuket</b><span>Remote jobs &amp; visa options</span><strong>Explore →</strong></button></div><div class="body">${batchCard()}
+ <button class="lock" data-lock="jobs"><span class="ln">See the jobs and apply</span><span class="pad">${ic('lock')}</span></button>
  ${buyBand('Unlock the full jobs board','See the roles, check the requirements and apply directly.')}
  <a class="offer" href="/living-budget.html"><span class="t"><b>Could you afford to live in Thailand?</b><small>Plan your monthly budget in pounds or baht</small></span><span class="go" aria-hidden="true">›</span></a><p class="note" style="margin:14px 2px 0">Roles are posted by the companies themselves. Always apply on their own page, and never pay anyone to apply.</p></div>
  ${foot()}`};
@@ -1094,7 +1339,7 @@ V.sos=()=>`<div class="hero"><div class="kick">Emergency<span class="free-tag">A
 function foot(){return `<footer>Hack Thai by Truth Spills · Phuket<br>
  Some links are affiliate links — they cost you nothing extra.<br>
  <a href="${IG}" target="_blank" rel="noopener" style="color:var(--gold)">@truthspillsmentor</a>
- ${savedCreator() ? '<br>Creator: ' + esc(creatorNames.get(savedCreator())) + ' · <a href="https://hackthai.com/?ref=' + savedCreator() + '">Your creator link</a>' : ''}</footer>`}
+ ${savedCreator() ? '<br>Creator: ' + esc(creatorNames.get(savedCreator())) + ' · <a href="https://hackthai.com/?ref=' + savedCreator() + '">Your creator link</a>' : ''}${offerAds?.footer()||''}</footer>`}
 
 function render(){
  $('#main').innerHTML=(V[view]||V.home)();
@@ -1114,7 +1359,11 @@ function routeFromHash(){
  const route=location.hash.slice(1);
  return Object.prototype.hasOwnProperty.call(V,route)?route:'home';
 }
-view=routeFromHash();
+// Direct offer links keep the free app underneath, with the original query and creator code.
+const offerHashes={any:'#offer',jobs:'#offer-jobs',price:'#offer-price',map:'#offer-map'};
+const offerFromHash=()=>Object.keys(offerHashes).find(k=>offerHashes[k]===location.hash);
+const initialOffer=offerFromHash();
+view=initialOffer && Object.hasOwn(V,history.state?.v) ? history.state.v : routeFromHash();
 // This Instagram boost has a fixed #jobs link. Open Home only on entry,
 // leaving campaign tags and later in-app navigation (including reloads) intact.
 if (view === 'jobs' && !history.state?.v &&
@@ -1125,11 +1374,19 @@ if (view === 'jobs' && !history.state?.v &&
   view = 'home';
 }
 if (new URLSearchParams(location.search).get("creatorUpgrade") === "1" && /^day-(janelle|jayded)$/.test(view)) location.replace(ACCESS+"?buy=book&ref="+encodeURIComponent(view==="day-jayded"?"JAYDED":sharedDays.janelle.ref));
-try{history.replaceState({...history.state,v:view},'','#'+view)}catch(e){}
+const resumeOffer=initialOffer && history.state?.htOffer===initialOffer;
+if(!resumeOffer)try{history.replaceState({...history.state,v:view},'','#'+view)}catch(e){}
 addEventListener('popstate',e=>{
  const ins=document.querySelector('.inst'); if(ins){ins.remove();return}
  const sh=document.querySelector('.shov'); if(sh){sh.remove();return}
- const sb=document.querySelector('.sheet'); if(sb){sb.remove();return}
+ const active=document.querySelector('.ofr[open]');
+ if(active){active.close('history');active.remove()}
+ const offer=offerFromHash();
+ if(offer){
+  const base=e.state?.v;
+  if(base!==view && Object.hasOwn(V,base)){view=base;render()}
+  sheet(null,offer,false);return
+ }
  const v=routeFromHash();
  if(v!==view){view=v;render();scrollTo(0,0)}
 });
@@ -1140,7 +1397,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return}
  if(e.target.closest('[data-tripedit]')){tripEdit=true;render();return}
- if(e.target.closest('[data-lock]')){sheet();return}
+ const lock=e.target.closest('[data-lock]'); if(lock){sheet(lock);return}
 });
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-tripshare],[data-shclose]'); if(!t)return;
@@ -1162,16 +1419,337 @@ document.addEventListener('change',e=>{
 document.addEventListener('submit',e=>{const f=e.target.closest('#tf'); if(!f)return; e.preventDefault();
  const v=$('#td').value; if(!tripOk(v))return;
  saveTrip(v); tripEdit=false; render(); scrollTo(0,0)});
-function sheet(){
- const d=document.createElement('div'); d.className='sheet';
- d.innerHTML=`<div><h3>That one’s in the bundle</h3>
-  <p>66 pages of what actually works in Phuket — the scams, the real prices, the beaches worth the drive, and a clickable island map. Written by someone who lives here.</p>
-  ${purchaseLink()}
-  <p>£22 once for the Arrival Kit, Island Map and Creator Maps.</p>${memberLink}<div class="row"><button class="btn ghost" data-close>Keep looking</button></div></div>`;
- d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.remove()});
- document.body.appendChild(d);
+// Offer-only Meta Pixel. The public dataset ID comes from our build, never the URL.
+// Keep the rest of the guide and other Pixels isolated.
+const offerAds = (() => {
+ const id = '30685640237691583';
+ const disabled = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+ if (!/^[1-9]\d{8,20}$/.test(id) || location.origin !== 'https://hackthai.com' ||
+     !['/', '/index.html'].includes(location.pathname) || window.top !== window.self ||
+     disabled() || window.fbq || window._fbq) return null;
+ // The Pixel includes the current URL. Skip unknown query fields and apparent private links.
+ const safeURL = () => {
+  if (!/^#offer(?:-(?:map|jobs|price))?$/.test(location.hash)) return false;
+  for (const [k,v] of new URLSearchParams(location.search)) {
+   if (!/^(utm_(source|medium|campaign|term|content|id)|ref|fbclid)$/.test(k) ||
+       !/^[a-z0-9._~ +:=-]{0,512}$/i.test(v)) return false;
+  }
+  if(document.referrer)try {
+   const prev=new URL(document.referrer);
+   if((prev.search||prev.hash) && !/(^|\.)(facebook\.com|instagram\.com)$/.test(prev.hostname))return false;
+  }catch{return false}
+  return true;
+ };
+ const pref = 'ht.offer.ad-choice.v1.'+id;
+ let choice = '', current, owned, loading=false, ready=false, active=false;
+ const seen = new Set(), pending = new Map();
+ const read=()=>{try{return localStorage.getItem(pref)||''}catch{return ''}};
+ choice=read();
+ function allowed(){
+  return choice==='yes' && !disabled() && current?.dialog.open && current.dialog.isConnected && safeURL();
+ }
+ function send(name, category=''){
+  if (!allowed() || window.fbq !== owned) return;
+  const variant=current.key;
+  const token=name==='PageView' ? name : [name,variant,category].join('-');
+  if(seen.has(token))return;
+  if(loading){pending.set(token,[name,category]);return}
+  if(!active)return;
+  try{
+   // Do not pass form fields, prices, affiliate IDs, account details or booking data.
+   if(name==='PageView')owned('trackSingle',id,name);
+   else if(name==='ViewContent')owned('trackSingle',id,name,{content_name:'Hack Thai founding membership',offer_variant:variant});
+   else owned('trackSingleCustom',id,name,{offer_variant:variant,...(category?{feature:category}:{})});
+   seen.add(token);
+  }catch{/* A blocked tracker must never interfere with the offer. */}
+ }
+ function pause(){
+  pending.clear();
+  if(active && window.fbq===owned)try{owned('consent','revoke')}catch{}
+  active=false;
+ }
+ function activate(){
+  if(!allowed()){pause();return}
+  if(loading)return;
+  if(!owned){
+   if(window.fbq || window._fbq)return;
+   const q=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};
+   q.push=q;q.loaded=true;q.version='2.0';q.queue=[];
+   owned=window.fbq=window._fbq=q;
+   const js=document.createElement('script');
+   js.async=true;js.referrerPolicy='no-referrer';
+   js.src='https://connect.facebook.net/en_US/fbevents.js';
+   loading=true;
+   js.onload=()=>{loading=false;activate()};
+   js.onerror=()=>{pending.clear();loading=false;js.remove();if(window.fbq===q)delete window.fbq;if(window._fbq===q)delete window._fbq;owned=null};
+   document.head.append(js);return;
+  }
+  if(window.fbq!==owned)return;
+  try{
+   if(!ready){
+    owned('set','autoConfig',false,id);
+    owned('init',id);
+    ready=true;
+   }
+   if(!active)owned('consent','grant');
+   active=true;
+   send('PageView');
+   send('ViewContent');
+   for(const [name,category] of pending.values())send(name,category);
+   pending.clear();
+  }catch{active=false}
+ }
+ function show(box,visible){
+  box.hidden=!visible;
+  const dialog=box.closest('.ofr');
+  if(dialog)dialog.classList.toggle('of-choosing',visible);
+ }
+ function sync(previous){
+  document.querySelectorAll('[data-ht-ad-box]').forEach(box=>show(box,!choice && !!box.closest('.ofr')));
+  document.querySelectorAll('[data-ht-ad-settings]').forEach(b=>{b.hidden=!choice});
+  if(choice!=='yes'){
+   pause();
+   if(choice==='no' && (owned || previous==='yes')){
+    for(const name of ['_fbp','_fbc'])for(const domain of ['','; Domain=hackthai.com']){
+     try{document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+domain}catch{}
+    }
+   }
+  }else activate();
+ }
+ const controls=()=>`<section class="ht-ad-box" data-ht-ad-box aria-label="Ad preferences" hidden>
+  <p>Allow Meta cookies to measure visits and clicks from our ads? You can change this in Ad preferences.</p>
+  <div><button type="button" data-ad-choice="no">Decline</button><button type="button" data-ad-choice="yes">Allow</button></div>
+ </section>`;
+ const settings=()=>'<button type="button" data-ht-ad-settings'+(choice?'':' hidden')+'>Ad preferences</button>';
+ document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-ad-choice],[data-ht-ad-settings]');
+  if(!b || !ev.isTrusted)return;
+  const parent=b.closest('.ofr,footer');
+  if(!parent)return;
+  if(b.hasAttribute('data-ht-ad-settings')){
+   const box=parent.querySelector('[data-ht-ad-box]');
+   if(box){
+    show(box,true);
+    box.querySelector('button').focus({preventScroll:true});
+    box.scrollIntoView({block:'center'});
+   }
+   return;
+  }
+  const previous=choice;
+  choice=b.dataset.adChoice==='yes'?'yes':'no';
+  try{localStorage.setItem(pref,choice)}catch{try{localStorage.removeItem(pref)}catch{}}
+  sync(previous);
+  if(parent.matches('.ofr'))parent.scrollTo(0,0);
+ });
+ window.addEventListener('storage',e=>{if(e.key===pref || e.key===null){choice=read();sync()}});
+ // A history transition can remove the dialog before its asynchronous close event.
+ window.addEventListener('popstate',()=>{if(!allowed())pause()});
+ window.addEventListener('pagehide',pause);
+ window.addEventListener('pageshow',e=>{if(e.persisted){choice=read();sync()}});
+ function attach(dialog,key){
+  if(!safeURL()||disabled())return;
+  const details=dialog.querySelector('.of-in');
+  details.insertAdjacentHTML('afterbegin',controls());
+  dialog.querySelector('.of-end').insertAdjacentHTML('beforeend',settings());
+  pending.clear();
+  current={dialog,key:key==='any'?'general':key};
+  dialog.addEventListener('close',()=>{
+   if(current?.dialog===dialog){pause();current=null}
+  },{once:true});
+  dialog.addEventListener('click',event=>{
+   if(!event.isTrusted || current?.dialog!==dialog || !allowed())return;
+   const el=event.target.closest('button,a');
+   if(!el)return;
+   if(el.matches('.of-free'))send('FreeAppClick');
+   else if(el.matches('.of-paid'))send('MembershipInterest');
+   else if(el.matches('[data-ride]'))send('FleetClick',el.dataset.ride==='cars'?'cars':'bikes');
+   else if(['map','thai','jobs','cars','bikes','savings','terms'].includes(el.dataset.jump))send('OfferFeature',el.dataset.jump);
+   else if(el.matches('[data-sound]'))send('OfferFeature','audio');
+  },true);
+  sync();
+ }
+ return {attach,footer:()=>settings()+controls()};
+})();
+
+// One membership offer. Keep the context of the ad or the padlock that opened it.
+const UNLOCK={
+ any:['ht-landing-v2.webp','Thai Boss at Phuket baggage reclaim','Don’t land<br><em>like a tourist.</em>','Find your ride. Ask the price in Thai.'],
+ price:['ht-offer-market.webp','Thai Boss at the mango stall','Know what it<br><em>should cost.</em>','From taxis to a week on a scooter, check the price before you say yes.'],
+ map:['ht-offer-island.webp','Phuket island map','There’s a lot<br><em>more island.</em>','Pick a spot. Show your driver where to go in Thai.'],
+ jobs:['tb-work.webp','Thai Boss working from a hammock','Your office<br><em>has a beach.</em>','Browse remote roles and go straight to the application.']
+};
+const unlockFor=lock=>UNLOCK[lock.dataset.lock]?lock.dataset.lock:/cost|charge|rate|stung|budget|rental/i.test(lock.textContent)?'price':'any';
+function offerDate(){
+ return new Date(batchDates[0]).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 }
+function sheet(lock,key=unlockFor(lock),push=true){
+ if(document.querySelector('.ofr[open]'))return;
+ const [img,alt,title,sub]=UNLOCK[key];
+ const d=document.createElement('dialog'); d.className='ofr';d.setAttribute('aria-labelledby','ofTitle');
+ const icon=path=>`<svg aria-hidden="true" viewBox="0 0 24 24">${path}</svg>`;
+ const arrow=icon('<path d="M4 12h16m-6-6 6 6-6 6"/>'),down=icon('<path d="m6 9 6 6 6-6"/>');
+ const pin=icon('<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
+ const cal=icon('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/>');
+ const play=icon('<path d="M8 5v14l11-7Z" fill="currentColor"/>');
+ const wave='<span class="of-wave" aria-hidden="true">'+[6,14,21,10,26,17,9,15,7].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</span>';
+ const sample=(id,english)=>`<div class="of-demo"><button type="button" data-sound="${id}"><i class="of-circle">${play}</i><span><small class="of-micro">Tap to hear it in Thai</small><b>${english}</b></span>${wave}</button></div>`;
+ const driver=`<details class="of-demo"><summary><i class="of-circle">${pin}</i><span><small class="of-micro">Try a driver card</small><b>Naka Weekend Market</b></span><span class="of-expand">${down}</span></summary><p class="of-address"><span lang="th">ไปตลาดนาคา ภูเก็ต</span>Please take me to Naka Market, Phuket.</p></details>`;
+ const stamp=`<div class="of-demo"><div><i class="of-circle">${cal}</i><span><small class="of-micro">Last jobs update</small><b data-offer-date>${offerDate()}</b></span></div></div>`;
+ const firstTry=key==='map'?driver:key==='jobs'?stamp:key==='price'?sample('too-expensive','It’s too expensive'):sample('how-much','How much is this?');
+ const href=route=>{
+  const target=new URL(route,'https://hackthai.com/');
+  const params=new URLSearchParams(location.search);
+  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
+   const val=params.get(k);if(val)target.searchParams.set(k,val.slice(0,180));
+  }
+  const creator=savedCreator()||legacyCreator()||visitCode;
+  if(creator)target.searchParams.set('ref',creator);
+  return target.href.replaceAll('&','&amp;');
+ };
+ const pic=(src,alt,pos='50% 50%',loading='lazy')=>`<img loading="${loading}" src="/${src}" alt="${alt}" style="object-position:${pos}">`;
+ const jump=(to,src,label,pos)=>`<button data-jump="${to}" type="button">${pic(src,'',pos,'eager')}${label}</button>`;
+ const phrase=(id,english,thai)=>`<button type="button" class="of-phrase" data-sound="${id}"><i class="of-circle">${play}</i><span><b>${english}</b><small lang="th">${thai}</small></span></button>`;
+ const ride=(id,path,src,alt,label)=>`<a data-ride="${id}" href="${href(path)}">${pic(src,alt)}<b>${label} ${arrow}</b></a>`;
+ const voucher=icon('<path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM9 15l6-6M9 9h.1M15 15h.1"/>');
+ const cards={
+  savings:`<section class="of-section of-deals" data-panel="savings"><div class="of-cap">
+   <span class="of-micro">Member perks · From day one</span><h3>One booking could <em>cover your £22.</em></h3>
+   <p>See how much you could save. Tap an offer to try the numbers.</p>
+   <div class="of-tabs" role="group" aria-label="Compare example savings">
+   <button type="button" data-deal="villa" aria-pressed="true">Villa<b>5% off</b></button>
+   <button type="button" data-deal="trips" aria-pressed="false">Excursions<b>15% off</b></button>
+   <button type="button" data-deal="dining" aria-pressed="false">Dining<b>20% off</b></button></div>
+   <div class="of-calc" data-example="villa">
+    <div class="of-villa">${pic('ht-offer-fitfam.webp','FitFam Villa’s private pool','50% 54%')}<div><span class="of-micro">FitFam Villa</span><strong>5% off your stay</strong></div></div>
+    <div class="of-est"><p>Example monthly rate</p>
+    <div class="of-choices" role="group" aria-label="Select a villa rate"><button type="button" data-villa="109000" aria-pressed="false">Low season</button><button type="button" data-villa="139000" aria-pressed="true">High season</button></div>
+    <output aria-live="polite"><span>฿139,000 → ฿132,050</span>You save ฿6,950</output>
+    <p class="of-fine">Show your membership in the app on your phone when booking. Final rates and dates need confirmation. Peak season is quoted separately.</p></div>
+   </div>
+   <div class="of-calc" data-example="trips" hidden>
+    <div class="of-est"><span class="of-micro">15% off all Hack Thai excursions</span><p>Choose an example booking total in pounds.</p>
+    <div class="of-choices" role="group" aria-label="Excursion total">${[50,100,150].map(m=>'<button type="button" data-triptotal="'+m+'" aria-pressed="'+(m===150)+'">£'+m+'</button>').join('')}</div>
+    <output aria-live="polite"><span>£150 → £127.50</span>You save £22.50</output>
+    <p class="of-fine" data-trip-result>That’s 50p more than your full year of Hack Thai.</p></div>
+   </div>
+   <div class="of-calc" data-example="dining" hidden>
+    <div class="of-est"><span class="of-micro">20% off dine-in at Peri Peri Guys</span>
+    <p>Choose an eligible bill, shown in pounds.</p>
+    <div class="of-choices" role="group" aria-label="Example spend">${[35,60,110].map(m=>'<button type="button" data-spend="'+m+'" aria-pressed="'+(m===110)+'">£'+m+'</button>').join('')}</div>
+    <output aria-live="polite">You’d save £22 — the full membership fee.</output></div>
+   </div>
+   <p class="of-more"><strong>SIM discounts</strong> and offers from Truth, Janelle and Jade. Find a place, reveal your offer and show it when you pay.</p>
+   <p class="of-fine">Over ฿30,000 in potential savings across participating offers. Actual savings depend on your bookings and each offer’s terms.</p>
+  </div></section>`,
+  rides:`<section class="of-section" data-panel="rides"><div class="of-cap"><span class="of-micro">Free to browse · Rentals extra</span><h3>Four wheels <em>or two?</em></h3><p>Compare cars and bikes before you fly. See the rates, pick your dates and check availability.</p></div>
+  <div class="of-ride-pair">${ride('cars','/car-rentals.html','rr-4-0.webp','Blue Porsche 718 Boxster','21 cars')}${ride('bikes','/premium-bikes.html','ht-bike-11.webp','Ducati Monster 937 SP','12 bikes')}</div></section>`,
+  map:`<section class="of-section of-map" data-panel="map">${pic('ht-offer-map.webp','Hack Thai Island Map with Phuket landmarks','50% 60%')}<div class="of-cap"><span class="of-micro">Island Map · Driver cards</span><h3>Tap a pin. <em>Show your driver.</em></h3><p>Pick a market, restaurant or beach. Open directions or show your driver the destination in Thai.</p>${driver}</div></section>`,
+  thai:`<section class="of-section" data-panel="thai">${pic('ht-offer-market.webp','Thai Boss and the mango seller','50% 64%')}<div class="of-cap"><span class="of-micro">Speak Thai · Free samples</span><h3>At the stall? <em>Press play.</em></h3><p>Hear it first. Say it yourself or let the app do the talking.</p>
+   ${phrase('how-much','How much is this?','อันนี้เท่าไหร่ครับ')}${phrase('too-expensive','It’s too expensive','แพงไปครับ')}${phrase('no-spice','No chilli, please','ไม่ใส่พริกครับ')}</div></section>`,
+  jobs:`<section class="of-section" data-panel="jobs">${pic('tb-work.webp','Thai Boss on a laptop in a hammock','50% 65%')}<div class="of-cap"><span class="of-micro">Members · Remote jobs</span><h3>Two weeks <em>wasn’t enough?</em></h3><p>Browse remote roles, check experience and pay where listed, then follow the application link. Members get the full board inside the Arrival Kit.</p><div class="of-job-stamp"><span class="of-micro">Last update</span><b data-offer-date>${offerDate()}</b></div>
+  <a class="of-extra" href="${href('/living-budget.html')}"><span><small class="of-micro">Free budget calculator</small>Could you afford to live here?</span>${arrow}</a></div></section>`,
+  day:`<section class="of-section" data-panel="days"><div class="of-cap"><div class="of-day">${pic('days/janelle/portrait.webp','Janelle Ciara','50% 40%')}<div><span class="of-micro">Creator Maps · Plan a day</span><h3>Steal Janelle’s <em>day out.</em></h3></div></div><ol class="of-track">${['Bang Wad Reservoir','Divine Diva · Kathu','Soléa Studio Phuket','Chillva Market'].map((place,i)=>'<li><i>'+(i+1)+'</i>'+place+'</li>').join('')}</ol><p>Start with a creator’s route. Members can mix in stops from Jade’s map or Truth’s and save their own day.</p><a class="of-text-link" href="${href('/#day-janelle')}">Try Janelle’s free day ${arrow}</a></div></section>`,
+  watch:`<section class="of-section" data-panel="watch"><div class="of-cap"><span class="of-micro">Arrival Kit · Safety Watch</span><h3>Spot the catch <em>before you pay.</em></h3><p>Check local costs, airport transfers and scooter hire. Then test yourself on the situations that catch visitors out.</p><a class="of-extra" href="${href('/#safetywatch')}">${pic('ht-jet-v2.webp','Thai Boss on a jet ski','50% 54%')}<span><small class="of-micro">Try Safety Watch free</small>Would you hand over your passport for a jet ski?</span>${arrow}</a></div></section>`
+ };
+ const order=['rides','savings','map','thai','jobs','day','watch'];
+ const top=({jobs:'jobs',map:'map',price:'thai'})[key];
+ if(top)order.unshift(...order.splice(order.indexOf(top),1));
+ d.innerHTML=`<div class="of-shell">
+ <div class="of-bar"><button type="button" class="of-x" data-close aria-label="Close and keep looking">×</button></div>
+ <div class="of-front"><div class="of-hero" data-scene="${key}"><img fetchpriority="high" src="/${img}" alt="${alt}">
+  <div class="of-top"><img src="/img/logo.webp" alt="Hack Thai Phuket"><button type="button" data-jump="terms" class="of-badge">${icon('<path d="m12 1 3.5 7 7.8 1.1-5.6 5.5 1.3 7.8-7-3.7-7 3.7 1.3-7.8L.7 9.1 8.5 8Z"/>')}Founding offer · First 1,000</button><h2 id="ofTitle">${title}</h2></div>
+  <div class="of-low"><p>${sub}</p><button class="of-ticket" type="button" data-jump="savings">${voucher}<span>Over ฿30,000 in discounts<small>Villa stays, excursions, SIMs &amp; more</small></span>${arrow}</button></div></div>
+  <div class="of-response">${firstTry}</div>
+  <div class="of-inside"><div><span class="of-micro">Explore Hack Thai</span>${down}</div><div class="of-links" role="group" aria-label="Explore the app">
+  ${jump('map','ht-offer-map.webp','Maps','48% 52%')}${jump('thai','ht-offer-market.webp','Thai','37% 60%')}${jump('jobs','tb-work.webp','Jobs','34% 62%')}${jump('cars','rr-4-0.webp','Cars')}${jump('bikes','ht-bike-11.webp','Bikes')}
+  </div></div></div>
+ <div class="of-in">${order.map(k=>cards[k]).join('')}
+ <section class="of-after" data-panel="terms"><span class="of-micro">Founding members · First 1,000</span><h3>£22 total. <em>12 months.</em></h3>
+ <p>Join the first 1,000 and lock in a full year of Hack Thai for £22. Your 12 months are guaranteed, even when the price changes.</p>
+ <p><strong>No automatic renewal.</strong> Your access ends after 12 months unless you choose to continue.</p>
+ <p>After the first 1,000 places, we plan to offer membership at £11 a month. When your year ends, you can opt in and cancel the monthly plan anytime.</p>
+ <p>Sign in with your checkout email. Hack Thai opens in your browser and you can add it to your home screen.</p></section>
+ <div class="of-end">${memberLink}<button type="button" data-close>Keep looking</button></div></div>
+ <div class="of-buy"><a class="of-paid" data-checkout href="${checkoutUrl()}">Get 12 months for £22<small>One payment · No automatic renewal</small></a><a class="of-free" href="${href('/#home')}">Try Hack Thai free ${arrow}</a></div>
+ </div>`;
+ let player;
+ const stop=()=>{if(player)player.pause();d.querySelectorAll('[data-playing]').forEach(btn=>btn.removeAttribute('data-playing'))};
+ const close=()=>d.close();
+ d.addEventListener('close',()=>{
+  stop();d.remove();
+  if(lock?.isConnected)lock.focus({preventScroll:true});
+  if(d.returnValue!=='history' && history.state?.htOffer===key)history.back();
+ },{once:true});
+ d.addEventListener('click',ev=>{
+  const t=ev.target;
+  if(t===d||t.closest('[data-close]')){close();return}
+  const jump=t.closest('[data-jump]');
+  if(jump){
+   const id=jump.dataset.jump;
+   const ride=d.querySelector('[data-ride="'+id+'"]');
+   const section=ride?.closest('section')||d.querySelector('[data-panel="'+id+'"]');
+   const dest=ride||section;
+   if(!ride)dest.tabIndex=-1;
+   dest.focus({preventScroll:true});
+   section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   return
+  }
+  const perk=t.closest('[data-deal],[data-villa],[data-triptotal]');
+  if(perk){
+   const group=perk.closest('[role=group]'),box=perk.closest('.of-deals');
+   group.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===perk)));
+   if(perk.dataset.deal){
+    for(const card of box.querySelectorAll('[data-example]'))card.hidden=card.dataset.example!==perk.dataset.deal;
+   }else{
+    const villa=!!perk.dataset.villa,base=Number(perk.dataset.villa||perk.dataset.triptotal);
+    const discount=base*(villa?5:15)/100;
+    const fmt=n=>(villa?'฿':'£')+n.toLocaleString('en-GB',{minimumFractionDigits:(n%1===0?0:2),maximumFractionDigits:2});
+    const panel=perk.closest('.of-calc');
+    panel.querySelector('output').innerHTML='<span>'+fmt(base)+' → '+fmt(base-discount)+'</span>You save '+fmt(discount);
+    if(!villa)panel.querySelector('[data-trip-result]').textContent=discount>=22?'That’s 50p more than your full year of Hack Thai.':'That’s '+fmt(22-discount)+' left to cover your £22 membership.';
+   }
+   const r=box.querySelector('.of-calc:not([hidden]) output').getBoundingClientRect();
+   const end=innerWidth>=851?innerHeight:d.querySelector('.of-buy').getBoundingClientRect().top;
+   if(r.bottom>end)d.scrollTop+=Math.ceil(r.bottom-end)+12;
+   return
+  }
+  const choice=t.closest('[data-spend]');
+  if(choice){
+   const calc=choice.closest('.of-calc');
+   calc.querySelectorAll('[data-spend]').forEach(item=>item.setAttribute('aria-pressed',String(item===choice)));
+   const saving=Number(choice.dataset.spend)/5;
+   calc.querySelector('output').textContent='You’d save £'+saving+(saving===22?' — the full membership fee.':' on that bill.');
+   const box=calc.getBoundingClientRect();
+   const end=matchMedia('(min-width:851px)').matches?innerHeight:d.querySelector('.of-buy').getBoundingClientRect().top;
+   if(box.bottom>end)d.scrollTop+=Math.ceil(box.bottom-end)+8;
+   return
+  }
+  const a=t.closest('[data-sound]');
+  if(a){
+   stop();
+   const sound=new Audio('/thai/'+a.dataset.sound+'-krub.mp3');
+   player=sound;
+   a.setAttribute('data-playing','');
+   sound.addEventListener('ended',()=>{if(player===sound)stop()},{once:true});
+   sound.play().catch(()=>{if(player===sound){stop();a.setAttribute('aria-label','Audio unavailable. Tap to try again.')}});
+   return
+  }
+ });
+ if(push)try{history.pushState({v:view,htOffer:key},'',offerHashes[key])}catch{}
+ document.body.appendChild(d);
+ for(const sample of d.querySelectorAll('details.of-demo'))sample.addEventListener('toggle',()=>{
+  if(!sample.open)return;
+  const bottom=matchMedia('(min-width:851px)').matches && sample.closest('.of-in')?innerHeight:d.querySelector('.of-buy').getBoundingClientRect().top;
+  const hidden=sample.getBoundingClientRect().bottom-bottom;
+  if(hidden>0)d.scrollTop+=Math.ceil(hidden)+6;
+ });
+ d.showModal();
+ offerAds?.attach(d,key);
+ d.querySelector('.of-x').focus({preventScroll:true});
+}
+
 render();
+if(initialOffer)sheet(null,initialOffer,!resumeOffer);
 if(location.hash==='#safetywatch')document.querySelector('[data-watch]')?.click();
 refreshBatches();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBatches()});

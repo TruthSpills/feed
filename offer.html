@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#211625">
+<title>Hack Thai Phuket · 12 months for £22</title>
+<meta name="description" content="Explore Phuket with interactive maps, Thai audio, remote jobs and member discounts. Browse free or get 12 months for £22.">
+<link rel="canonical" href="https://hackthai.com/offer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hack Thai Phuket · 12 months for £22">
+<meta property="og:description" content="Explore Phuket, hear Thai phrases and discover member offers. Try Hack Thai free or join for a year.">
+<meta property="og:url" content="https://hackthai.com/offer.html">
+<meta property="og:image" content="https://hackthai.com/img/sunset-512.png">
+<meta property="og:image:alt" content="Hack Thai Phuket">
+<link rel="icon" href="/img/sunset-192.png">
+<script>
+// Keep the actual offer in the app. Facebook may append a click ID to this URL.
+const offer = new URL('/',location.origin);
+const query = new URLSearchParams(location.search);
+for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','ref','fbclid']) {
+ const value = query.get(key);
+ if (value) offer.searchParams.set(key,value);
+}
+const view = query.get('view');
+offer.hash = ['jobs','price','map'].includes(view) ? '#offer-'+view : '#offer';
+location.replace(offer.href);
+</script>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#211625;color:#fff1dc;font:16px/1.45 system-ui,sans-serif}
+main{max-width:390px;padding:24px;text-align:center}a{display:block;background:#ffd39e;color:#211625;border-radius:14px;font-weight:750;padding:15px}a+a{background:transparent;color:#71efd2}
+</style>
+</head>
+<body><main><img width="80" src="/img/logo.webp" alt="Hack Thai Phuket">
+<h1>12 months for £22</h1><p>One payment. No automatic renewal.</p>
+<a href="/#offer">View the founding offer</a><a href="/#home">Try Hack Thai free</a>
+<noscript>Enable JavaScript to explore the interactive guide.</noscript>
+</main></body></html>
