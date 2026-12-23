@@ -308,7 +308,7 @@ footer{padding:22px 18px 10px;color:var(--dim);font-size:12px;text-align:center;
 .land-actions>div.ride-extras>a:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap;grid-column:1/-1}
 .land-actions>div.ride-extras>a:last-child small{flex:1 0 90px}
 @media(max-width:360px){.ride-pick{padding:9px}.ride-option .ride-caption{font-size:14px;padding:8px}}
-</style><link rel="stylesheet" href="/ht-ui-v2.css"></head><body>
+</style><link rel="stylesheet" href="/ht-ui-v4.css"></head><body>
 <div class="wrap">
 <header><button class="hback" id="hback" aria-label="Back" hidden>&lsaquo;</button><button class="ht-menu-open" data-go="guide" aria-label="Open guide menu"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Free</button><img class="ht-logo" src="https://hackthai.com/img/logo.webp" width="175" height="180" alt="Hack Thai Phuket"><button class="dlapp" id="dlapp" type="button">Add to Home Screen</button></header>
 <main id="main"></main>
@@ -988,7 +988,7 @@ const areaUrl = name => 'https://www.google.com/maps/search/?api=1&query=' + enc
 function loadAtlas(){
  if(window.HTAtlas||document.getElementById('ht-atlas-script'))return;
  const script=document.createElement('script');script.id='ht-atlas-script';
- script.crossOrigin='anonymous';script.integrity='sha384-pYnIljtqFRALHkDDyPTD3zFa0l2e9WNLR5fMgVDBYvfIkCxmcHegRF0bmtklv1Dx';script.src='/ht-atlas-v3.js';
+ script.crossOrigin='anonymous';script.integrity='sha384-h007O65gVbwCxabYSvq83nVdi74w4/fs/sz6FWCh+jRDeqNGw1q9Rtznwsy/BnCS';script.src='/ht-atlas-v4.js';
  script.onerror=()=>script.remove();document.head.append(script)
 }
 V['area-map']=()=>{loadAtlas();return `<div class="hero"><div class="kick">Free island map</div><h1>Find your area</h1>
