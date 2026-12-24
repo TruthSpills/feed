@@ -4,7 +4,7 @@
 const PAGES = 'ht-pages-v3';
 const IMAGES = 'ht-img-v1';
 
-const appShell = '/?app=free-medical-v3';
+const appShell = '/?app=free-purchase-v3';
 const isAppPage = path => path === '/' || path === '/index.html';
 
 async function fetchAppPage(cache) {
@@ -34,7 +34,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname === '/continue.html' || req.method !== 'GET' || url.origin !== location.origin) return;
 
   if (url.pathname.startsWith('/img/')) {
     e.respondWith((async () => {

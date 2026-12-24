@@ -700,7 +700,11 @@ function checkoutUrl() {
 const purchaseLink = () => '<a class="btn" data-checkout href="'+checkoutUrl()+'">Get the bundle · £22</a>';
  document.addEventListener('click', event => {
  const link = event.target.closest('a[data-checkout]');
- if (link) link.href = checkoutUrl();
+ if (link) {
+  const clean=checkoutUrl();
+  link.href=event.isTrusted && !event.defaultPrevented && offerAds ? offerAds.handoff(clean) : clean;
+  if(link.href!==clean)setTimeout(()=>{link.href=clean},0);
+ }
 });
 const memberLink = '<a class="btn ghost sm" href="'+ACCESS+'?product=map">Already purchased? Open my guide</a>';
 /* ---------- free entries ---------- */
@@ -1431,21 +1435,53 @@ const offerAds = (() => {
  // The Pixel includes the current URL. Skip unknown query fields and apparent private links.
  const safeURL = () => {
   if (!/^#offer(?:-(?:map|jobs|price))?$/.test(location.hash)) return false;
+  return safeParams(true);
+ };
+ const safeParams = checkReferrer => {
   for (const [k,v] of new URLSearchParams(location.search)) {
    if (!/^(utm_(source|medium|campaign|term|content|id)|ref|fbclid)$/.test(k) ||
        !/^[a-z0-9._~ +:=-]{0,512}$/i.test(v)) return false;
   }
-  if(document.referrer)try {
+  if(checkReferrer && document.referrer)try {
    const prev=new URL(document.referrer);
    if((prev.search||prev.hash) && !/(^|\.)(facebook\.com|instagram\.com)$/.test(prev.hostname))return false;
   }catch{return false}
   return true;
  };
- const pref = 'ht.offer.ad-choice.v1.'+id;
+ const pref = 'ht.offer.ad-choice.v3.'+id;
  let choice = '', current, owned, loading=false, ready=false, active=false;
  const seen = new Set(), pending = new Map();
- const read=()=>{try{return localStorage.getItem(pref)||''}catch{return ''}};
+ const read=()=>{try{
+  const value=localStorage.getItem(pref);
+  if(value==='no'||value==='yes')return value;
+  return ['v1','v2'].some(v=>localStorage.getItem('ht.offer.ad-choice.'+v+'.'+id)==='no')?'no':'';
+ }catch{return ''}};
  choice=read();
+ const receiptSlot='ht.receipt.v3';
+ let ticket, preparing=false;
+ const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ async function prepare(){
+  if(preparing || ticket || disabled() || read()!=='yes')return;
+  preparing=true;
+  try{
+   const nonce=hex(crypto.getRandomValues(new Uint8Array(16)));
+   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce));
+   if(read()==='yes'&&!disabled()) ticket={nonce,key:hex(new Uint8Array(hash,0,16))};
+  }catch{}finally{preparing=false}
+ }
+ function handoff(clean){
+  try{
+   if(!ticket || !ready || choice!=='yes' || read()!=='yes' || disabled() || !safeParams(false))return clean;
+   const url=new URL(clean);
+   if(url.origin!=='https://www.truth-spills.com' || url.pathname!=='/hack-thai' ||
+      url.searchParams.get('buy')!=='book')return clean;
+   sessionStorage.setItem(receiptSlot,JSON.stringify({...ticket,at:Date.now()}));
+   url.searchParams.set('htm',ticket.key);
+   ticket=null;prepare();
+   return url.href;
+  }catch{return clean}
+ }
+
  function allowed(){
   return choice==='yes' && !disabled() && current?.dialog.open && current.dialog.isConnected && safeURL();
  }
@@ -1471,6 +1507,7 @@ const offerAds = (() => {
  }
  function activate(){
   if(!allowed()){pause();return}
+  prepare();
   if(loading)return;
   if(!owned){
    if(window.fbq || window._fbq)return;
@@ -1510,7 +1547,8 @@ const offerAds = (() => {
   document.querySelectorAll('[data-ht-ad-settings]').forEach(b=>{b.hidden=!choice});
   if(choice!=='yes'){
    pause();
-   if(choice==='no' && (owned || previous==='yes')){
+   ticket=null;try{sessionStorage.removeItem(receiptSlot)}catch{}
+   if(choice==='no'){
     for(const name of ['_fbp','_fbc'])for(const domain of ['','; Domain=hackthai.com']){
      try{document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+domain}catch{}
     }
@@ -1518,7 +1556,7 @@ const offerAds = (() => {
   }else activate();
  }
  const controls=()=>`<section class="ht-ad-box" data-ht-ad-box aria-label="Ad preferences" hidden>
-  <p>Allow Meta cookies to measure visits and clicks from our ads? You can change this in Ad preferences.</p>
+  <p>Allow Meta cookies? We share visits, clicks, purchases and browser IDs with Meta to measure ads. Change in Ad preferences.</p>
   <div><button type="button" data-ad-choice="no">Decline</button><button type="button" data-ad-choice="yes">Allow</button></div>
  </section>`;
  const settings=()=>'<button type="button" data-ht-ad-settings'+(choice?'':' hidden')+'>Ad preferences</button>';
@@ -1569,7 +1607,7 @@ const offerAds = (() => {
   },true);
   sync();
  }
- return {attach,footer:()=>settings()+controls()};
+ return {attach,handoff,footer:()=>settings()+controls()};
 })();
 
 // One membership offer. Keep the context of the ad or the padlock that opened it.
@@ -1760,7 +1798,7 @@ try{if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListene
  dialog.addEventListener('close',()=>{dialog.replaceChildren();frame=null})
  window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||!dialog.open)return
  if(e.data==='ht-watch-close')dialog.close()
- if(e.data==='ht-watch-upgrade'){location.assign(checkoutUrl());return}
+ if(e.data==='ht-watch-upgrade'){location.assign(offerAds?.handoff(checkoutUrl())||checkoutUrl());return}
  if(e.data==='ht-watch-guide'){dialog.close();go('guide');scrollTo(0,0)}
  })
  })()</script><style>
