@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#211625">
+<noscript><meta http-equiv="refresh" content="0; url=https://www.truth-spills.com/hack-thai?checkout=complete&amp;resume=1"></noscript>
+<title>Opening Hack Thai Phuket</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#211625;color:#fff1dc;font:16px/1.45 system-ui,sans-serif}
+main{max-width:390px;padding:24px;text-align:center}h1{font-size:24px}a{display:block;background:#ffd39e;color:#211625;border-radius:14px;font-weight:750;padding:15px}
+</style>
+</head>
+<body><main>
+<img width="84" src="/img/logo.webp" alt="Hack Thai Phuket">
+<h1>Opening your guide…</h1>
+<a id="guide" href="https://www.truth-spills.com/hack-thai?checkout=complete&amp;resume=1">Open my guide now</a>
+</main>
+<script>
+(() => {
+ const guide=document.getElementById('guide');
+ let done=false;
+ function resume(){if(!done){done=true;location.replace(guide.href)}}
+ // Returning to the access page is independent of measurement, even on network errors.
+ setTimeout(resume,3000);
+ guide.addEventListener('click',()=>{done=true});
+ window.addEventListener('pagehide',()=>{done=true});
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.replace(guide.href)});
+ const id='30685640237691583',slot='ht.receipt.v3',key=location.hash.slice(1);
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ function consent(){
+  return !done && window.top===window.self && navigator.globalPrivacyControl!==true &&
+    navigator.doNotTrack!=='1' && localStorage.getItem('ht.offer.ad-choice.v3.'+id)==='yes';
+ }
+ async function measure(){
+  if(location.origin!=='https://hackthai.com'||location.pathname!=='/continue.html'||location.search||
+     !/^[a-f0-9]{32}$/.test(key) || !consent() || window.fbq || window._fbq)return;
+  history.replaceState(null,'','/continue.html');
+  const raw=sessionStorage.getItem(slot),ticket=JSON.parse(raw||'null');
+  if(!ticket || ticket.key!==key || !/^[a-f0-9]{32}$/.test(ticket.nonce) ||
+     !Number.isSafeInteger(ticket.at) || Date.now()<ticket.at || Date.now()-ticket.at>=86400000)return;
+  const valid=()=>consent() && sessionStorage.getItem(slot)===raw;
+  let sale;
+  for(const delay of [0,450,750]){
+   if(delay)await wait(delay);
+   if(!valid())return;
+   const res=await fetch('https://www.truth-spills.com/_functions/hackThaiPaid',{
+    method:'POST',body:ticket.nonce,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'text/plain'}
+   });
+   if(!res.ok)return;
+   sale=await res.json();
+   if(sale?.eventId)break;
+  }
+  if(!valid() || sale?.value!==22 || sale.currency!=='GBP' ||
+     !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(sale.eventId))return;
+  const marker='ht.offer.last-event.v3';
+  if(localStorage.getItem(marker)===sale.eventId)return;
+  const q=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};
+  q.push=q;q.loaded=true;q.version='2.0';q.queue=[];
+  window.fbq=window._fbq=q;
+  await new Promise((resolve,reject)=>{
+   const js=document.createElement('script');
+   js.async=true;js.referrerPolicy='no-referrer';
+   js.src='https://connect.facebook.net/en_US/fbevents.js';
+   js.onload=resolve;js.onerror=reject;document.head.append(js);
+  });
+  if(!valid() || window.fbq!==q || localStorage.getItem(marker)===sale.eventId)return;
+  q('set','autoConfig',false,id);
+  q('init',id);
+  q('consent','grant');
+  sessionStorage.removeItem(slot);
+  q('trackSingle',id,'Purchase',{currency:'GBP',value:22},{eventID:sale.eventId});
+  try{localStorage.setItem(marker,sale.eventId)}catch{}
+  await wait(650);
+ }
+ measure().catch(()=>{}).finally(resume);
+})();
+</script></body></html>
