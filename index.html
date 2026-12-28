@@ -1835,4 +1835,143 @@ document.addEventListener('click',e=>{
 })
 })()
 </script>
-<script data-ht-nav="free" crossorigin="anonymous" integrity="sha384-AVUe1jk6aC8El7fZe7rebptLlQx2LIqqr63BoDeQ+aTeLw++9a1ULV8v8f8Jco0D" src="https://hackthai.com/ht-nav-island-v3.js"></script></body></html>
+<script data-ht-nav="free" crossorigin="anonymous" integrity="sha384-AVUe1jk6aC8El7fZe7rebptLlQx2LIqqr63BoDeQ+aTeLw++9a1ULV8v8f8Jco0D" src="https://hackthai.com/ht-nav-island-v3.js"></script><script data-ht-growth>
+// Optional first-party usage measurement. Independent of access and advertising consent.
+(()=>{
+ if(window.top!==window||location.origin!=='https://hackthai.com'||window.__htGrowthLoaded)return;
+ window.__htGrowthLoaded=true;
+ const prefix='ht.growth.v1.',consent=prefix+'consent',device=prefix+'device',queue=prefix+'pending.',slot=prefix+'session';
+ const blocked=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+ const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const allowed=()=>!blocked()&&get(consent)==='yes';
+ const ttl=86400000, busy=new Set();
+ const params=new URLSearchParams(location.search);
+ // SETTINGS injected from the reviewed allowlists at build time.
+ const {channels,campaigns,creative}={"channels":["instagram","facebook","tiktok","google","whatsapp","telegram","direct","other"],"campaigns":["uk_phuket_q1_27","hackthai_remote_jobs_uk","none","other"],"creative":["none","other","truth_area","truth_thai","truth_dinner","truth_pins","truth_kathu","jayded_area","jayded_thai","jayded_pins","janelle_area","janelle_thai","janelle_kathu"]};
+ function tag(name,choices,absent){
+  const raw=params.get(name)?.toLowerCase();
+  return !raw?absent:choices.includes(raw)?raw:'other';
+ }
+ function purge(){
+  try{
+   sessionStorage.removeItem(slot);
+   for(const k of Object.keys(localStorage))if(k.startsWith(queue)||k===device)localStorage.removeItem(k);
+  }catch{}
+ }
+ async function send(k){
+  if(!allowed()||busy.has(k)||!navigator.onLine)return;
+  busy.add(k);
+  try{
+   const raw=get(k);if(!raw)return;
+   const row=JSON.parse(raw);
+   if(row.at<Date.now()-ttl||row.browser!==get(device)){localStorage.removeItem(k);return}
+   const res=await fetch('https://www.truth-spills.com/_functions/hackThaiGrowth',{
+    method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:raw
+   });
+   if(res.ok||[400,403].includes(res.status))localStorage.removeItem(k);
+  }catch{}finally{busy.delete(k)}
+ }
+ function retry(){
+  if(allowed())try{Object.keys(localStorage).filter(k=>k.startsWith(queue)).slice(0,30).forEach(send)}catch{}
+ }
+ function record(kind,extra={}){
+  if(!allowed())return;
+  try{
+   const now=Date.now();
+   let browser=get(device);
+   if(!browser){browser=crypto.randomUUID();localStorage.setItem(device,browser)}
+   let s=JSON.parse(sessionStorage.getItem(slot)||'null');
+   const fresh=!s||s.browser!==browser||now-s.at>=1800000||s.day!==new Date(now).toISOString().slice(0,10);
+   if(fresh||kind==='entry'&&['utm_source','utm_campaign','utm_content'].some(k=>params.has(k))){
+    s={channel:tag('utm_source',channels,'direct'),campaign:tag('utm_campaign',campaigns,'none'),content:tag('utm_content',creative,'none')};
+   }
+   Object.assign(s,{at:now,browser,day:new Date(now).toISOString().slice(0,10)});
+   sessionStorage.setItem(slot,JSON.stringify(s));
+   function enqueue(type,more={}){
+    const id=crypto.randomUUID(),key=queue+id;
+    const old=Object.keys(localStorage).filter(k=>k.startsWith(queue));
+    if(old.length>=30)localStorage.removeItem(old.sort((a,b)=>JSON.parse(get(a)).at-JSON.parse(get(b)).at)[0]);
+    localStorage.setItem(key,JSON.stringify({kind:type,id,at:now,browser,consent:true,channel:s.channel,campaign:s.campaign,content:s.content,...more}));
+    void send(key);
+   }
+   if(fresh)enqueue('session');
+   if((fresh||kind==='entry')&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone))enqueue('launch');
+   if(kind!=='entry'&&kind!=='resume')enqueue(kind,extra);
+  }catch{/* Storage and network failures must never block app actions. */}
+ }
+ function feature(el){
+  const d=el.dataset;
+  if(el.matches('[data-sound],[data-tpplay]'))return 'audio';
+  if(el.matches('[data-watch]'))return 'watch';
+  if(el.matches('[data-tboss]'))return d.tboss==='jobs'?'jobs':'boss';
+  if(el.matches('.of-demo summary'))return 'driver';
+  if(el.matches('[data-lock]'))return 'offer';
+  const section=d.go||d.jump||d.ride;
+  if(section==='area-map')return 'map';
+  if(['map','jobs','thai','cars','bikes','nights','guide','savings','tours'].includes(section))return section;
+  if(!el.href)return;
+  const url=new URL(el.href,location.href);
+  if(url.origin!==location.origin)return;
+  if(url.pathname.startsWith('/days/')||url.hash.startsWith('#day-'))return 'day';
+  return ({'/car-rentals.html':'cars','/premium-bikes.html':'bikes','/living-budget.html':'budget','/thai/':'thai'})[url.pathname];
+ }
+ const digest=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))),b=>b.toString(16).padStart(2,'0')).join('');
+ async function checkout(url){
+  if(!allowed())return;
+  const browser=get(device);
+  try{
+   const key=new URL(url).searchParams.get('htm');
+   if(key&&/^[a-f0-9]{32}$/.test(key)){
+    const join=await digest('growth/'+(await digest('ht-meta-v2/'+key)).slice(0,24));
+    if(browser===get(device))record('checkout',{join});
+    return;
+   }
+  }catch{}
+  record('checkout');
+ }
+ // Count taps before the app re-renders or opens a panel that cancels default navigation.
+ document.addEventListener('click',e=>{
+  if(!e.isTrusted||!allowed())return;
+  try{
+   const el=e.target.closest('a,button,summary');if(!el||el.matches('a[data-checkout]'))return;
+   const name=feature(el);if(name)record('feature',{feature:name});
+  }catch{}
+ },true);
+ // Checkout waits for the app's trusted handoff and never alters the link.
+ document.addEventListener('click',e=>{
+  if(!e.isTrusted||e.defaultPrevented||!allowed())return;
+  try{
+   const el=e.target.closest('a[data-checkout]');
+   if(el)void checkout(el.href);
+  }catch{}
+ });
+ window.addEventListener('appinstalled',()=>record('installed'));
+ window.addEventListener('online',retry);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){record('resume');retry()}});
+ const bar=document.createElement('aside');
+ bar.style.cssText='max-width:700px;margin:10px auto 16px;padding:10px 16px;color:#fbe9de;background:#281931;border-radius:14px;font:14px/1.5 system-ui';
+ function privacy(expanded){
+  bar.innerHTML=expanded?'<p><strong>Allow optional app insights?</strong> We use a random browser ID to measure visits, installs, taps and campaigns for 90 days. With ad consent we also match checkouts to memberships. Change anytime.</p><button type="button" data-growth="no">Decline</button> <button type="button" data-growth="yes">Allow insights</button>':'<button type="button" data-growth="edit">App insights · '+(allowed()?'On':'Off')+' · Change privacy choice</button>';
+  for(const b of bar.querySelectorAll('button'))b.style.cssText='border:1px solid #876783;border-radius:14px;padding:10px 12px;margin-top:6px;color:inherit;background:#211427;font:inherit;min-height:44px';
+ }
+ bar.onclick=e=>{
+  if(!e.isTrusted)return;
+  const v=e.target.dataset.growth;
+  if(v==='edit'){privacy(true);return}
+  if(!['yes','no'].includes(v))return;
+  try{
+   localStorage.setItem(consent,v);
+   if(v==='yes'){record('entry');retry()}else purge();
+   privacy(false);
+  }catch{bar.textContent='Unable to save preferences. Check browser storage.'}
+ };
+ if(blocked()){purge();try{localStorage.removeItem(consent)}catch{}return}
+ const main=document.getElementById('main');
+ if(!main)return;
+ main.before(bar);
+ window.addEventListener('storage',e=>{if(e.key===consent||e.key===null){if(!allowed())purge();privacy(false)}});
+ privacy(!get(consent));
+ record('entry');retry();
+})();
+
+</script></body></html>

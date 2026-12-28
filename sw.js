@@ -4,7 +4,7 @@
 const PAGES = 'ht-pages-v3';
 const IMAGES = 'ht-img-v1';
 
-const appShell = '/?app=free-purchase-v3';
+const appShell = '/?app=free-insights-v1';
 const isAppPage = path => path === '/' || path === '/index.html';
 
 async function fetchAppPage(cache) {
